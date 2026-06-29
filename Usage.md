@@ -1,7 +1,7 @@
 # Usage
 
 Once **GoodGlam** is loaded (see [Installation](Installation)), it works automatically: open a
-Need/Greed roll window and any rollable item that appears in a popular Eorzea Collection glamour is
+Need/Greed/Pass roll window and any rollable item that appears in a popular Eorzea Collection glamour is
 recorded for you.
 
 ## Commands
@@ -19,7 +19,7 @@ These are handy for testing without waiting for a real drop. Output goes to the 
 
 | Command | What it does |
 |---|---|
-| `/goodglam dump` | Log the items currently in the open Need/Greed window. |
+| `/goodglam dump` | Log the items currently in the open Need/Greed/Pass window. |
 | `/goodglam check <itemId>` | Simulate a drop for a numeric **game item ID** and run the full popularity check. |
 | `/goodglam glow` | Force the logo glow on (bypasses the Eorzea Collection lookup) to verify the animation. |
 
@@ -49,7 +49,7 @@ you and the drop is still in the history when you come back.
 
 ## Typical flow
 
-1. Enter a dungeon/trial/raid and reach a **Need/Greed** roll.
+1. Enter a dungeon/trial/raid and reach a **Need/Greed/Pass** roll.
 2. If an item in the window is used in a glamour at or above your **loves threshold**, the logo
    glows gold and the drop is added to the history.
 3. Click the logo (or run `/goodglam`) to review the drop and follow the glamour link before you

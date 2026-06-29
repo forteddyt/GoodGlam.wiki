@@ -17,7 +17,7 @@ see [Data transport](Data-Transport).
 
 - Is **Enable drop notifications** on? When off, GoodGlam checks nothing. See
   [Configuration](Configuration).
-- Drops are only scanned from the **Need/Greed** roll window. Use `/goodglam dump` while that window
+- Drops are only scanned from the **Need/Greed/Pass** roll window. Use `/goodglam dump` while that window
   is open to confirm GoodGlam can see the items.
 - Use `/goodglam check <itemId>` with a known game item ID to run the full popularity check on demand
   and watch the result in `/xllog`.

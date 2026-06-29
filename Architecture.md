@@ -1,6 +1,6 @@
 # Architecture
 
-GoodGlam turns a Need/Greed roll into a popularity verdict by bridging three identifier spaces and a
+GoodGlam turns a Need/Greed/Pass roll into a popularity verdict by bridging three identifier spaces and a
 no-public-API website. This page maps the components and the end-to-end flow at a high level. For
 build/test mechanics see [Development](Development); for the Eorzea Collection networking specifics
 see [Data transport](Data-Transport).
@@ -8,7 +8,7 @@ see [Data transport](Data-Transport).
 ## End-to-end flow
 
 ```
-        Need/Greed roll window opens
+        Need/Greed/Pass roll window opens
                     │
                     ▼
         ┌───────────────────────┐
@@ -55,7 +55,7 @@ call rather than a static table.
 GoodGlam is organized into a few cohesive layers (one source folder each). These are high-level
 hints, not an exhaustive map - read the code for the current detail.
 
-- **Loot detection** - hooks the Need/Greed roll window and reads the rollable items as they appear
+- **Loot detection** - hooks the Need/Greed/Pass roll window and reads the rollable items as they appear
   (no packet capture), de-duplicated per open window.
 - **Glam / Eorzea Collection integration** - resolves each item to a name and slot, looks up its
   most-loved glamour on Eorzea Collection, applies your filters, caches the result, and decides
