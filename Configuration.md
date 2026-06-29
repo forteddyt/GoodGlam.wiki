@@ -9,22 +9,22 @@ logo). Every setting saves immediately. All settings persist across sessions.
 |---|---|---|
 | **Enable drop notifications** | On | Master switch. When off, GoodGlam never checks dropped items or logs drops. |
 | **Show floating logo button** | On | Shows the small draggable in-game logo; click it to open the history. |
-| **Loves threshold** | 100 | Minimum "loves" a glamour must have for a drop to count as *popular*. Higher = pickier. Clamped to ≥ 0. |
-| **Cache lifetime (hours)** | 12 | How long a popularity result is reused before re-checking Eorzea Collection. Longer = fewer requests but slower to reflect new glamours. Clamped to **1–72** hours. |
+| **Loves threshold** | 100 | Minimum "loves" a glamour must have for a drop to count as *popular*. Higher = pickier. Clamped to >= 0. |
+| **Cache lifetime (hours)** | 12 | How long a popularity result is reused before re-checking Eorzea Collection. Longer = fewer requests but slower to reflect new glamours. Clamped to **1-72** hours. |
 
 **Restore Defaults** reverts *every* GoodGlam setting (notifications, threshold, cache, and all
 filters) to its default.
 
 ## What "popular" means
 
-A dropped item counts as popular when **at least one glamour using it has ≥ the loves threshold**
+A dropped item counts as popular when **at least one glamour using it has >= the loves threshold**
 loves on Eorzea Collection, evaluated against the **filtered** result set (see below). The default
 threshold of 100 is a good starting point; raise it if you only care about standout glamours.
 
 ## Eorzea Collection filters
 
 The filters mirror Eorzea Collection's own `/glamours` page and apply to **every** popularity check.
-With everything left at its default, lookups behave exactly as if unfiltered — so you only need to
+With everything left at its default, lookups behave exactly as if unfiltered - so you only need to
 touch these if you want to narrow what counts.
 
 The active filters are folded into the popularity **cache key**, so changing a filter is treated as a
@@ -36,7 +36,7 @@ fresh lookup rather than reusing a differently-filtered result.
 | **Race** | All races | Multi-select; pick several or none for all. |
 | **Intended for** | All | Only count glamours tagged for this role/job. |
 | **Date submitted** | Any | Only count glamours submitted within this time window. |
-| **Min / Max level to equip** | 1 / 100 | Restrict by item equip level. Min stays ≤ Max. |
+| **Min / Max level to equip** | 1 / 100 | Restrict by item equip level. Min stays <= Max. |
 | **Classification** | (none) | EC overall vibe tag (e.g. Cute, Cool, Sexy). |
 | **Style** | (none) | EC style tag (e.g. Casual, Fantasy, Modern). |
 | **Theme** | (none) | EC theme tag (e.g. Swimwear, Battle Gear, Royalty). |

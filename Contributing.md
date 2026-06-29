@@ -7,7 +7,7 @@ fits together see [Architecture](Architecture).
 ## Before you start
 
 - GoodGlam is a **dev plugin** (the `curl.exe` transport means it would be rejected by the official
-  Dalamud repo — see [Data transport](Data-Transport)). Keep that constraint in mind for changes that
+  Dalamud repo - see [Data transport](Data-Transport)). Keep that constraint in mind for changes that
   touch networking.
 - Product-direction / roadmap decisions are tracked in the repository's **Issues** (and Projects),
   **not** in the codebase. Please don't add status/handoff or roadmap docs to the repo.
@@ -17,7 +17,7 @@ fits together see [Architecture](Architecture).
 - **Language/runtime:** C# on **.NET 10** (`net10.0-windows`, x64).
 - **Project style:** nullable reference types are **enabled**, as are implicit usings. Prefer the
   modern collection-expression / `latest` C# features already used in the codebase.
-- **ImGui:** use the **`Dalamud.Bindings.ImGui`** bindings (the newer package) — **not** `ImGuiNET`.
+- **ImGui:** use the **`Dalamud.Bindings.ImGui`** bindings (the newer package) - **not** `ImGuiNET`.
 - **Dalamud services:** go through the `Services` locator; don't grab Dalamud singletons ad hoc.
 - **Keep the seams intact:** new data sources should implement `IGlamSource`; new transports should
   implement `IEcTransport`. The loot/resolver/notify layers depend on interfaces, not concretes.

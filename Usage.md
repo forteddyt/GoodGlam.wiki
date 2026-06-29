@@ -8,7 +8,7 @@ recorded for you.
 
 | Command | What it does |
 |---|---|
-| `/goodglam` | Open (toggle) the **history window** — the browsable list of popular drops. |
+| `/goodglam` | Open (toggle) the **history window** - the browsable list of popular drops. |
 | `/goodglam config` | Open the **settings window** (alias: `/goodglam settings`). |
 | `/goodglam history` | Open the history window (same as `/goodglam` with no argument). |
 
@@ -41,7 +41,7 @@ A small **GoodGlam logo** floats in-game (you can drag it; toggle visibility and
 [settings](Configuration)).
 
 When a qualifying drop is detected, the logo lights up with a **pulsing golden glow**. The glow is a
-"you have an unseen popular drop" signal — it stays lit until you **open the history** (by any path:
+"you have an unseen popular drop" signal - it stays lit until you **open the history** (by any path:
 `/goodglam`, the settings button, or clicking the logo), then clears.
 
 This means a popular drop is never lost to a missed toast: even if you step away, the glow waits for

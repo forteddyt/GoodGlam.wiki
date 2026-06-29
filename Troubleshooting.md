@@ -7,10 +7,10 @@ see [Data transport](Data-Transport).
 ## The plugin doesn't seem loaded
 
 - Confirm the dev plugin path points at the built `GoodGlam.dll`
-  (`/xlsettings` → **Experimental** → **Dev Plugin Locations**) and that **GoodGlam** is enabled in
+  (`/xlsettings` -> **Experimental** -> **Dev Plugin Locations**) and that **GoodGlam** is enabled in
   the installer. See [Installation](Installation).
 - Open the Dalamud log (`/xllog`) and look for `GoodGlam loaded.`. If it's missing, the plugin
-  didn't initialize — check the log for an exception.
+  didn't initialize - check the log for an exception.
 - Make sure the DLL was built against a compatible Dalamud API level (see [Development](Development)).
 
 ## No drops are being recorded
@@ -25,11 +25,11 @@ see [Data transport](Data-Transport).
 
 ## Items I expected to be "popular" aren't flagged
 
-- Your **loves threshold** may be too high — lower it in [Configuration](Configuration).
+- Your **loves threshold** may be too high - lower it in [Configuration](Configuration).
 - Your **filters** may be excluding the matching glamours. Try **Reset filters** and re-check; a
   filter change is a fresh lookup, not a reused cached result.
 - Results are **cached** per item + filter set for the **cache lifetime** (default 12h). If a glamour
-  recently crossed your threshold, you may be seeing a cached miss — lower the cache lifetime or wait
+  recently crossed your threshold, you may be seeing a cached miss - lower the cache lifetime or wait
   for it to expire.
 
 ## Verify the glow/notification path

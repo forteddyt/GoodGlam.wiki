@@ -15,4 +15,4 @@
 - [Contributing](Contributing)
 
 ---
-[Repository](https://github.com/forteddyt/GoodGlam) · [Issues](https://github.com/forteddyt/GoodGlam/issues)
+[Repository](https://github.com/forteddyt/GoodGlam) | [Issues](https://github.com/forteddyt/GoodGlam/issues)

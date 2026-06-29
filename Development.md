@@ -44,7 +44,7 @@ export DALAMUD_HOME="$HOME/.xlcore/dalamud/Hooks/dev"
 dotnet build src/GoodGlam/GoodGlam.csproj -c Release
 ```
 
-Then load the built DLL as a dev plugin — see [Installation](Installation).
+Then load the built DLL as a dev plugin - see [Installation](Installation).
 
 ## Run the tests
 
