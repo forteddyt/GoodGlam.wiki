@@ -1,8 +1,8 @@
 # Data transport
 
 Eorzea Collection (EC) has **no public API**, and the way GoodGlam talks to it differs by platform.
-This page explains why - it's the single biggest "gotcha" in the codebase. The transport seam lives
-in `Glam/EcTransport.cs` (`IEcTransport`).
+This page explains why - it's the single biggest "gotcha" in the project. GoodGlam hides the
+difference behind a transport seam (`IEcTransport`).
 
 ## The problem: Cloudflare TLS fingerprinting
 
@@ -28,12 +28,11 @@ So neither approach works everywhere: Windows needs `curl.exe`, Linux needs in-p
 
 ## The solution: try managed first, fall back to curl
 
-Rather than sniff the OS, `EcTransport.cs` uses a **composite** (`FallbackEcTransport`):
+Rather than sniff the OS, the transport seam is a **composite** that wraps two strategies:
 
-1. Try **`ManagedHttpTransport`** (in-process `HttpClient`) first - works under Wine and most
+1. Try the **managed transport** (in-process `HttpClient`) first - works under Wine and most
    platforms.
-2. If it comes back blocked (Cloudflare `403` -> `null`), fall back to **`CurlTransport`**
-   (`curl.exe`).
+2. If it comes back blocked (Cloudflare `403`), fall back to the **curl transport** (`curl.exe`).
 3. Whichever last succeeded becomes the primary path, so steady-state traffic uses one working
    transport instead of probing every time.
 
@@ -43,7 +42,7 @@ detection required.
 
 ## The two EC requests
 
-Both go through `IEcTransport`; `EorzeaCollectionClient` builds and parses them:
+Both go through the transport seam; the Eorzea Collection client builds and parses them:
 
 1. **Bridge** - `POST /gear/<slot>/search` maps a game item ID to EC's own item ID (match on the
    `XIVApiId` field; see the [three item-ID spaces](Architecture#the-three-item-id-spaces)).
@@ -71,7 +70,7 @@ viable alternative is to move the scraping **off the client**:
 - the plugin then just **downloads that static file in-process** and does in-memory lookups - no
   subprocess, no in-game scraping.
 
-Thanks to the `IGlamSource` seam (see [Architecture](Architecture#key-seam-iglamsource)), such a
-static-index client could replace `EorzeaCollectionClient` without touching the loot/resolver/notify
+Thanks to the `IGlamSource` seam (see [Architecture](Architecture#key-seams)), such a static-index
+client could replace the live Eorzea Collection client without touching the loot/resolver/notify
 code. This is described here as a technical option only; product direction is tracked in the
 project's issues, not in the codebase.

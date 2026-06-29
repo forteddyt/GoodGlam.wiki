@@ -3,7 +3,7 @@
 GoodGlam is a **dev plugin** - it is not (and, in its current form, cannot be) in the official
 Dalamud plugin repository, so you install it by pointing Dalamud at a locally built `GoodGlam.dll`.
 
-> Warning: Third-party tools violate Square Enix's Terms of Service. Use at your own risk.
+> ⚠️ Third-party tools violate Square Enix's Terms of Service. Use at your own risk.
 
 If you want to build the DLL yourself, see **[Development](Development)**. This page assumes you
 already have a built `GoodGlam.dll` (from a CI artifact or your own build).
@@ -33,7 +33,7 @@ Linux path to `GoodGlam.dll` works directly:
 2. Add the **Linux path** to the built `GoodGlam.dll`.
 3. Enable **GoodGlam** in the plugin installer.
 
-> Tip: On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
+> 💡 On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
 > need `curl.exe`. See **[Data transport](Data-Transport)** for why.
 
 ## Verify it loaded

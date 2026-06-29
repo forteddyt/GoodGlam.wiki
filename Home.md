@@ -5,7 +5,7 @@ that watches the **Need/Greed/Pass roll window** and tells you when a rollable d
 *popular* glamour on [Eorzea Collection](https://ffxiv.eorzeacollection.com/glamours) - so you can
 decide whether an unassuming dungeon/trial/raid drop is actually worth rolling on.
 
-> Warning: **Third-party tools violate Square Enix's Terms of Service. Use at your own risk.**
+> ⚠️ **Third-party tools violate Square Enix's Terms of Service. Use at your own risk.**
 
 This wiki is the home for GoodGlam's documentation. The [README](https://github.com/forteddyt/GoodGlam)
 stays the project's entry point; everything deeper lives here.

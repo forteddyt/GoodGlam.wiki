@@ -69,31 +69,15 @@ and tests `GoodGlam.slnx`, then generates a coverage report with ReportGenerator
 report is published to GitHub Pages and a coverage badge is produced; on PRs the coverage summary is
 posted as a sticky comment.
 
-## Project layout
+## Project layout (high level)
 
-```
-src/GoodGlam/
-  Plugin.cs                      entry point, wiring, /goodglam command
-  Services.cs                    Dalamud service locator
-  Configuration.cs               persisted settings (version 3)
-  Glam/GlamSlot.cs               EquipSlotCategory -> EC slot mapping
-  Glam/ItemResolver.cs           game item ID -> name + slot (Lumina)
-  Glam/EcFilterOptions.cs        EC filter value/label tables (shared by query builder + config UI)
-  Glam/PopularityFilters.cs      active filter[...] params + cache signature
-  Glam/EcTransport.cs            managed-first HttpClient w/ curl.exe fallback
-  Glam/EorzeaCollectionClient.cs IGlamSource: EC request building + parsing
-  Glam/GlamPopularityService.cs  orchestration + caching + notify
-  History/NotificationHistory.cs persistent drop history store (JSON, capped)
-  History/HistoryNotifier.cs     records drops + raises the logo glow signal
-  History/NotificationState.cs   shared "unseen popular drop" flag
-  Loot/LootWatcher.cs            NeedGreed addon hook + Loot struct read
-  Windows/ConfigWindow.cs        settings UI
-  Windows/HistoryWindow.cs       scrollable popular-drop history
-  Windows/LogoWindow.cs          floating logo button
-  Windows/LogoInteraction.cs     logo click/drag handling
-  Windows/NotificationGlow.cs    the pulsing-glow animation
-tests/GoodGlam.Tests/            xUnit tests mirroring the src layout
-```
+The repository keeps a simple top-level shape:
 
-See **[Architecture](Architecture)** for how these fit together and **[Contributing](Contributing)**
-for conventions and the PR flow.
+- **`src/GoodGlam/`** - the plugin. Its code is grouped by concern into a handful of folders:
+  loot detection, Eorzea Collection integration, history/notification, and the ImGui windows, plus
+  the plugin entry point that wires them together.
+- **`tests/GoodGlam.Tests/`** - the xUnit test project, mirroring the `src/` layout.
+- **`GoodGlam.slnx`** - the solution tying the two projects together.
+
+For how these pieces fit together conceptually, see **[Architecture](Architecture)**; for conventions
+and the PR flow, see **[Contributing](Contributing)**.
