@@ -1,9 +1,9 @@
 # GoodGlam wiki
 
 **GoodGlam** is a [Dalamud](https://github.com/goatcorp/Dalamud) plugin for **FINAL FANTASY XIV**
-that watches the **Need/Greed roll window** and tells you when a rollable drop is used in a
+that watches the **Need/Greed/Pass roll window** and tells you when a rollable drop is used in a
 *popular* glamour on [Eorzea Collection](https://ffxiv.eorzeacollection.com/glamours) - so you can
-decide whether an unassuming dungeon/trial/raid drop is actually worth rolling **Need** on.
+decide whether an unassuming dungeon/trial/raid drop is actually worth rolling on.
 
 > Warning: **Third-party tools violate Square Enix's Terms of Service. Use at your own risk.**
 
@@ -30,7 +30,7 @@ Start here if you want to build, modify, or contribute to GoodGlam.
 
 ## How it works (in brief)
 
-1. When the `NeedGreed` addon appears, GoodGlam reads each rollable item ID from the game's `Loot`
+1. When the loot window (called '`NeedGreed` addon' in-game) appears, GoodGlam reads each rollable item ID from the game's `Loot`
    struct (via FFXIVClientStructs) - no packet capture.
 2. Each item is resolved to a name + equipment slot from the game's data sheets (Lumina).
 3. The game item ID is bridged to Eorzea Collection's own item ID via EC's gear search endpoint.
