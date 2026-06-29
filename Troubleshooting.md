@@ -1,0 +1,55 @@
+# Troubleshooting
+
+A checklist for when GoodGlam isn't behaving as expected. For how things are *supposed* to work, see
+[Usage](Usage) and [Configuration](Configuration); for the Eorzea Collection networking specifics,
+see [Data transport](Data-Transport).
+
+## The plugin doesn't seem loaded
+
+- Confirm the dev plugin path points at the built `GoodGlam.dll`
+  (`/xlsettings` → **Experimental** → **Dev Plugin Locations**) and that **GoodGlam** is enabled in
+  the installer. See [Installation](Installation).
+- Open the Dalamud log (`/xllog`) and look for `GoodGlam loaded.`. If it's missing, the plugin
+  didn't initialize — check the log for an exception.
+- Make sure the DLL was built against a compatible Dalamud API level (see [Development](Development)).
+
+## No drops are being recorded
+
+- Is **Enable drop notifications** on? When off, GoodGlam checks nothing. See
+  [Configuration](Configuration).
+- Drops are only scanned from the **Need/Greed** roll window. Use `/goodglam dump` while that window
+  is open to confirm GoodGlam can see the items.
+- Use `/goodglam check <itemId>` with a known game item ID to run the full popularity check on demand
+  and watch the result in `/xllog`.
+- Only **gear** items are resolved; non-gear rollables are skipped.
+
+## Items I expected to be "popular" aren't flagged
+
+- Your **loves threshold** may be too high — lower it in [Configuration](Configuration).
+- Your **filters** may be excluding the matching glamours. Try **Reset filters** and re-check; a
+  filter change is a fresh lookup, not a reused cached result.
+- Results are **cached** per item + filter set for the **cache lifetime** (default 12h). If a glamour
+  recently crossed your threshold, you may be seeing a cached miss — lower the cache lifetime or wait
+  for it to expire.
+
+## Verify the glow/notification path
+
+- Run `/goodglam glow` to force the logo glow on without an Eorzea Collection lookup. If the logo
+  glows and clears when you open the history, the notification path works and the issue is upstream
+  (detection or the EC lookup).
+- If the floating logo isn't visible at all, enable **Show floating logo button** in
+  [Configuration](Configuration).
+
+## Nothing reaches Eorzea Collection
+
+- **On Linux (XIVLauncher.Core / Wine):** GoodGlam uses the in-process HTTP client; no `curl.exe`
+  needed.
+- **On native Windows:** Eorzea Collection's Cloudflare protection blocks .NET's HTTP stack, so
+  GoodGlam falls back to the system `curl.exe` (shipped with Windows 10 1803+). If that file is
+  missing or blocked by AV/EDR, EC lookups can't complete on Windows.
+- Full background is in **[Data transport](Data-Transport)**.
+
+## Still stuck?
+
+Capture the relevant `/xllog` output and open an issue on the
+[GoodGlam repository](https://github.com/forteddyt/GoodGlam/issues).
