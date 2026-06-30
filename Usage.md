@@ -44,7 +44,9 @@ entries). Use **Clear** to empty it.
 ### Settings tab
 
 Tune what counts as "popular", toggle the floating logo, and filter by EC criteria. See
-**[Configuration](Configuration)** for the full list.
+**[Configuration](Configuration)** for the full list. At the bottom is a **Feedback** section with a
+**Report Bug** button that opens GitHub's new-issue page with
+the bug-report form pre-selected — see **[Troubleshooting](Troubleshooting)**.
 
 ## The floating logo & the glow
 

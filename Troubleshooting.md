@@ -49,7 +49,16 @@ see [Data transport](Data-Transport).
   missing or blocked by AV/EDR, EC lookups can't complete on Windows.
 - Full background is in **[Data transport](Data-Transport)**.
 
+## Found a bug?
+
+The quickest way to report one is the **Report Bug** button in the plugin UI (in the **Feedback**
+section at the bottom of the Settings tab). It opens GitHub's new-issue
+page with the **bug-report form pre-selected**, which asks for the details we need to triage —
+including your **operating system**, which is especially useful since Eorzea Collection is reached
+differently on Windows than under Wine/Linux (see **[Data transport](Data-Transport)**).
+
 ## Still stuck?
 
 Capture the relevant `/xllog` output and open an issue on the
-[GoodGlam repository](https://github.com/forteddyt/GoodGlam/issues).
+[GoodGlam repository](https://github.com/forteddyt/GoodGlam/issues) — the in-plugin **Report Bug**
+button above is the easiest path.

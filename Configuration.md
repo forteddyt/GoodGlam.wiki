@@ -15,6 +15,10 @@ Open the GoodGlam window with `/goodglam` (or by clicking the floating logo) and
 **Restore Defaults** reverts *every* GoodGlam setting (notifications, threshold, cache, and all
 filters) to its default.
 
+At the bottom of the Settings tab is a small **Feedback** section with a **Report Bug** button. It
+opens GitHub's new-issue page with the bug-report form pre-selected (see
+**[Troubleshooting](Troubleshooting)**).
+
 ## What "popular" means
 
 A dropped item counts as popular when **at least one glamour using it has >= the loves threshold**
