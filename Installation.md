@@ -1,7 +1,7 @@
 # Installation
 
-GoodGlam is a **dev plugin** - it is not (and, in its current form, cannot be) in the official
-Dalamud plugin repository, so you install it by pointing Dalamud at a locally built `GoodGlam.dll`.
+GoodGlam is a **dev plugin**: it isn't distributed through the official Dalamud plugin repository, so
+you install it by pointing Dalamud at a locally built `GoodGlam.dll`.
 
 > ⚠️ Third-party tools violate Square Enix's Terms of Service. Use at your own risk.
 

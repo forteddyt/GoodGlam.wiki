@@ -55,8 +55,6 @@ Results are cached per game item ID **+ filter signature** to stay polite to EC 
 ## Known trade-offs of the curl path (Windows)
 
 - A child process spawned from the game can look unusual to **AV/EDR**.
-- This design would be **rejected by the official Dalamud plugin repository**, which is why GoodGlam
-  ships as a dev plugin.
 - There's per-lookup process-spawn overhead.
 
 ## A cleaner direction (not a commitment)

@@ -6,9 +6,9 @@ fits together see [Architecture](Architecture).
 
 ## Before you start
 
-- GoodGlam is a **dev plugin** (the `curl.exe` transport means it would be rejected by the official
-  Dalamud repo - see [Data transport](Data-Transport)). Keep that constraint in mind for changes that
-  touch networking.
+- GoodGlam is a **dev plugin** loaded manually (it isn't published to the official Dalamud
+  repository). The current Windows transport shells out to `curl.exe`, so keep networking changes in
+  mind here - see [Data transport](Data-Transport).
 - Product-direction / roadmap decisions are tracked in the repository's **Issues** (and Projects),
   **not** in the codebase. Please don't add status/handoff or roadmap docs to the repo.
 
