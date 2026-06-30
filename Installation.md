@@ -38,9 +38,9 @@ Linux path to `GoodGlam.dll` works directly:
 
 ## Verify it loaded
 
-- Run `/goodglam` - the **history window** should open (empty until a popular drop is recorded).
-- Run `/goodglam config` - the **settings window** should open.
-- A small floating **GoodGlam logo** appears in-game (toggle it from settings).
+- Run `/goodglam` - the **GoodGlam window** should open on the **History** tab (empty until a popular drop is recorded).
+- Switch to the **Settings** tab in that window to adjust configuration.
+- A small floating **GoodGlam logo** appears in-game (toggle it from the Settings tab).
 
 If any of these don't appear, check the Dalamud log (`/xllog`) for a `GoodGlam loaded.` line and see
 **[Troubleshooting](Troubleshooting)**.

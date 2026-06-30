@@ -8,9 +8,9 @@ recorded for you.
 
 | Command | What it does |
 |---|---|
-| `/goodglam` | Open (toggle) the **history window** - the browsable list of popular drops. |
-| `/goodglam config` | Open the **settings window** (alias: `/goodglam settings`). |
-| `/goodglam history` | Open the history window (same as `/goodglam` with no argument). |
+| `/goodglam` | Open (toggle) the **GoodGlam window**, landing on the **History** tab. |
+| `/goodglam config` | Open the GoodGlam window (alias: `/goodglam settings`, `/goodglam history`). Settings is a tab within it. |
+| `/goodglam history` | Open the GoodGlam window (same as `/goodglam` with no argument). |
 
 ### Debug commands
 
@@ -23,7 +23,13 @@ These are handy for testing without waiting for a real drop. Output goes to the 
 | `/goodglam check <itemId>` | Simulate a drop for a numeric **game item ID** and run the full popularity check. |
 | `/goodglam glow` | Force the logo glow on (bypasses the Eorzea Collection lookup) to verify the animation. |
 
-## The history window
+## The GoodGlam window
+
+GoodGlam presents a **single window with two tabs**: **History** and **Settings**. Every entry
+point (the slash command, the Dalamud config gear, and the floating logo) opens this window on the
+**History** tab; switch to **Settings** via the tab bar.
+
+### History tab
 
 Qualifying drops are logged to a **persistent, scrollable history** (newest first). Each row shows:
 
@@ -35,14 +41,19 @@ Qualifying drops are logged to a **persistent, scrollable history** (newest firs
 History **persists across game sessions** (it is stored on disk, capped at the most recent 500
 entries). Use **Clear** to empty it.
 
+### Settings tab
+
+Tune what counts as "popular", toggle the floating logo, and filter by EC criteria. See
+**[Configuration](Configuration)** for the full list.
+
 ## The floating logo & the glow
 
 A small **GoodGlam logo** floats in-game (you can drag it; toggle visibility and lock it from
-[settings](Configuration)).
+the [Settings](Configuration) tab).
 
 When a qualifying drop is detected, the logo lights up with a **pulsing golden glow**. The glow is a
-"you have an unseen popular drop" signal - it stays lit until you **open the history** (by any path:
-`/goodglam`, the settings button, or clicking the logo), then clears.
+"you have an unseen popular drop" signal - it stays lit until you **open the GoodGlam window** (by
+any path: `/goodglam` or clicking the logo), which lands on the History tab and clears it.
 
 This means a popular drop is never lost to a missed toast: even if you step away, the glow waits for
 you and the drop is still in the history when you come back.
@@ -57,5 +68,6 @@ you and the drop is still in the history when you come back.
 
 ## Next steps
 
-- Tune what counts as "popular" and filter by EC criteria in **[Configuration](Configuration)**.
+- Tune what counts as "popular" and filter by EC criteria in the **Settings** tab
+  (**[Configuration](Configuration)**).
 - Not seeing drops you expect? See **[Troubleshooting](Troubleshooting)**.

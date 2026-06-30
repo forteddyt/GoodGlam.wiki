@@ -35,7 +35,7 @@ see [Data transport](Data-Transport).
 ## Verify the glow/notification path
 
 - Run `/goodglam glow` to force the logo glow on without an Eorzea Collection lookup. If the logo
-  glows and clears when you open the history, the notification path works and the issue is upstream
+  glows and clears when you open the GoodGlam window, the notification path works and the issue is upstream
   (detection or the EC lookup).
 - If the floating logo isn't visible at all, enable **Show floating logo button** in
   [Configuration](Configuration).

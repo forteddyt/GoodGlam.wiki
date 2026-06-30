@@ -1,14 +1,14 @@
 # Configuration
 
-Open the settings window with `/goodglam config` (or the **Open settings** path from the floating
-logo). Every setting saves immediately. All settings persist across sessions.
+Open the GoodGlam window with `/goodglam` (or by clicking the floating logo) and switch to the
+**Settings** tab. Every setting saves immediately. All settings persist across sessions.
 
 ## Core settings
 
 | Setting | Default | Notes |
 |---|---|---|
 | **Enable drop notifications** | On | Master switch. When off, GoodGlam never checks dropped items or logs drops. |
-| **Show floating logo button** | On | Shows the small draggable in-game logo; click it to open the history. |
+| **Show floating logo button** | On | Shows the small draggable in-game logo; click it to open the GoodGlam window. |
 | **Loves threshold** | 100 | Minimum "loves" a glamour must have for a drop to count as *popular*. Higher = pickier. Clamped to >= 0. |
 | **Cache lifetime (hours)** | 12 | How long a popularity result is reused before re-checking Eorzea Collection. Longer = fewer requests but slower to reflect new glamours. Clamped to **1-72** hours. |
 
@@ -55,6 +55,6 @@ history doesn't touch your settings (and vice versa).
 
 ## Next steps
 
-- Review recorded drops in the **[Usage](Usage)** history window.
+- Review recorded drops in the **History** tab (**[Usage](Usage)**).
 - Filters not behaving as expected? See **[Troubleshooting](Troubleshooting)** and
   **[Data transport](Data-Transport)**.

@@ -32,7 +32,7 @@ see [Data transport](Data-Transport).
         │  record drop + raise "unseen drop" signal  │   History / notification
         └───────────────────┬───────────────────────┘
                             ▼
-        floating logo glows gold ──(open history clears it)──▶ glow off
+        floating logo glows gold ──(opening the window clears it)──▶ glow off
 ```
 
 ## The three item-ID spaces
@@ -62,7 +62,7 @@ hints, not an exhaustive map - read the code for the current detail.
   whether it clears your threshold.
 - **History / notification** - keeps a persistent, capped history of popular drops and a shared
   "unseen popular drop" signal that drives the logo glow.
-- **UI** - the settings window, the history window, and the floating logo.
+- **UI** - the single GoodGlam window (History and Settings tabs) and the floating logo.
 - **Plugin wiring** - the composition root that builds these pieces, registers the `/goodglam`
   command, and connects Dalamud's UI hooks.
 

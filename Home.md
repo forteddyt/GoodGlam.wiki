@@ -15,7 +15,7 @@ stays the project's entry point; everything deeper lives here.
 Start here if you just want to run the plugin.
 
 - **[Installation](Installation)** - requirements and loading GoodGlam as a dev plugin (Windows & Linux).
-- **[Usage](Usage)** - commands, the history window, the floating logo, and what the glow means.
+- **[Usage](Usage)** - commands, the GoodGlam window (History + Settings tabs), the floating logo, and what the glow means.
 - **[Configuration](Configuration)** - the loves threshold, cache lifetime, and the Eorzea Collection filters.
 - **[Troubleshooting](Troubleshooting)** - nothing showing up? Start here.
 
@@ -36,7 +36,7 @@ Start here if you want to build, modify, or contribute to GoodGlam.
 3. The game item ID is bridged to Eorzea Collection's own item ID via EC's gear search endpoint.
 4. EC's glamour listing is queried sorted by loves, and the top glamour's love count is read.
 5. If a glamour using the item has **>= the configured loves threshold** (default **100**), the drop
-   is recorded in a persistent history window and the floating logo glows gold until you open it.
+   is recorded in a persistent history and the floating logo glows gold until you open it.
 
 See **[Architecture](Architecture)** for the full flow and **[Data transport](Data-Transport)** for
 the Eorzea Collection specifics.
