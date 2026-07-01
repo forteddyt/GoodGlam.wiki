@@ -56,7 +56,8 @@ GoodGlam is organized into a few cohesive layers (one source folder each). These
 hints, not an exhaustive map - read the code for the current detail.
 
 - **Loot detection** - hooks the Need/Greed/Pass roll window and reads the rollable items as they appear
-  (no packet capture), de-duplicated per open window.
+  (no packet capture), de-duplicated by each drop's chest-slot identity so it stays deduplicated across a
+  window close/reopen while genuinely new drops still register.
 - **Glam / Eorzea Collection integration** - resolves each item to a name and slot, looks up its
   most-loved glamour on Eorzea Collection, applies your filters, caches the result, and decides
   whether it clears your threshold.
