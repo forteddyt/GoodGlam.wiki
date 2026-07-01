@@ -22,6 +22,7 @@ These are handy for testing without waiting for a real drop. Output goes to the 
 | `/goodglam dump` | Log the items currently in the open Need/Greed/Pass window. |
 | `/goodglam check <itemId>` | Simulate a drop for a numeric **game item ID** and run the full popularity check. |
 | `/goodglam glow` | Force the logo glow on (bypasses the Eorzea Collection lookup) to verify the animation. |
+| `/goodglam reset` | Clear the seen-loot dedup set so the same open loot re-dispatches (repeat testing). |
 
 ## The GoodGlam window
 
