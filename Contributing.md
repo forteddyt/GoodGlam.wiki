@@ -10,7 +10,10 @@ fits together see [Architecture](Architecture).
   repository). The current Windows transport shells out to `curl.exe`, so keep networking changes in
   mind here - see [Data transport](Data-Transport).
 - Product-direction / roadmap decisions are tracked in the repository's **Issues** (and Projects),
-  **not** in the codebase. Please don't add status/handoff or roadmap docs to the repo.
+  **not** in the codebase. Please don't add status/handoff or roadmap docs to the repo. The fastest
+  way to float a feature idea is the **Suggest Feature** button on the plugin's **About** tab — it
+  opens a new issue with the feature-request form pre-selected (there's a **Report Bug** button
+  beside it for bugs).
 
 ## Conventions
 

@@ -17,9 +17,10 @@ These live on the **Settings** tab.
 **Restore Defaults** (on the Settings tab) reverts *every* GoodGlam setting (notifications,
 threshold, cache, and all filters) to its default.
 
-The **About** tab shows the plugin version, the logo, a link to the GitHub repository, and a
-**Report Bug** button that opens GitHub's new-issue page with the bug-report form pre-selected (see
-**[Troubleshooting](Troubleshooting)**).
+The **About** tab shows the plugin version, the logo, a link to the GitHub repository, and two
+feedback buttons: **Report Bug** (opens GitHub's new-issue page with the bug-report form
+pre-selected — see **[Troubleshooting](Troubleshooting)**) and **Suggest Feature** (opens the
+new-issue page with the feature-request form pre-selected).
 
 ## What "popular" means
 

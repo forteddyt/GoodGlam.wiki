@@ -59,8 +59,9 @@ Plugin configuration only: toggle the floating logo, the drop-notification maste
 ### About tab
 
 Shows the plugin **version**, the GoodGlam **logo**, a clickable link to the **GitHub repository**,
-and a **Report Bug** button that opens GitHub's new-issue page with the bug-report form pre-selected
-— see **[Troubleshooting](Troubleshooting)**.
+and two feedback buttons: **Report Bug** (opens GitHub's new-issue page with the bug-report form
+pre-selected — see **[Troubleshooting](Troubleshooting)**) and **Suggest Feature** (opens the
+new-issue page with the feature-request form pre-selected, for enhancement ideas).
 
 ## The floating logo & the glow
 
