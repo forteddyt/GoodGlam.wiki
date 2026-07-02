@@ -1,8 +1,9 @@
 # Usage
 
 Once **GoodGlam** is loaded (see [Installation](Installation)), it works automatically: open a
-Need/Greed/Pass roll window and any rollable item that appears in a popular Eorzea Collection glamour is
-recorded for you.
+Need/Greed/Pass roll window and any rollable item **in a slot you're analysing** that appears in a
+popular Eorzea Collection glamour is recorded for you. (You can turn individual gear slots off on the
+**Filters** tab — see [Configuration](Configuration).)
 
 ## Commands
 
@@ -44,17 +45,27 @@ entries). Use **Clear** to empty it.
 
 ### Filters tab
 
-The **loves threshold** (what counts as *popular*) sits at the top, followed by the full **Eorzea
-Collection filter set** — Gender, Race, Intended for, Date submitted, Min/Max level, Classification,
-Style, Theme, Color, Exclude Mog Station, and Exclude seasonal — plus a **Reset filters** button that
-clears only the EC filters (not the loves threshold). These apply to every popularity check; see
-**[Configuration](Configuration)** for the full list.
+The **Filters** tab reads top-to-bottom: the full **Eorzea Collection filter set** — Gender, Race,
+Intended for, Date submitted, Min/Max level, Classification, Style, Theme, Color, Exclude Mog
+Station, and Exclude seasonal — then a dedicated **Popularity thresholds** subsection (the **loves
+threshold** and the **Gear slots** grid), and finally a **Reset filters** button that resets every
+Filters-tab control (the EC filters, the loves threshold, and the Gear slots settings) while leaving
+the Settings-tab **Per-slot loves thresholds** toggle alone.
+
+In the **Gear slots** section — a two-column grid mirroring the in-game equipment window — you can
+**uncheck any slot** to skip its drops entirely: an ignored slot is skipped before any Eorzea
+Collection lookup and is never logged (default: every slot enabled). When the advanced **Per-slot
+loves thresholds** toggle (on the **Settings** tab) is on, each enabled slot shows its own loves
+threshold, so you can be pickier about some slots than others. These all apply to every popularity
+check; see **[Configuration](Configuration)** for the full list.
 
 ### Settings tab
 
-Plugin configuration only: toggle the floating logo, the drop-notification master switch, and the
-**cache lifetime**, plus **Restore Defaults** (which resets every setting *and* all filters). See
-**[Configuration](Configuration)** for the full list.
+Plugin configuration only: toggle the floating logo, the drop-notification master switch, the
+advanced **Per-slot loves thresholds** mode, and the **cache lifetime**, plus **Reset Settings**
+(which reverts just these Settings-tab controls; the loves threshold, gear slots, and filters are
+reset by **Reset filters** on the Filters tab). See **[Configuration](Configuration)** for the full
+list.
 
 ### About tab
 
