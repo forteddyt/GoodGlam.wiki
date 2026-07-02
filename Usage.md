@@ -37,8 +37,13 @@ Qualifying drops are logged to a **persistent, scrollable history** (newest firs
 
 - the **timestamp** of the drop,
 - the **item name**,
-- the **top loves count** for the most-loved glamour using it, and
+- the **top loves count** for the most-loved glamour using it,
+- a small **image icon** whose **hover reveals a preview** of the top glamour's cover image, and
 - a **clickable glamour name** that opens the Eorzea Collection page in your browser.
+
+The cover preview is **hidden until you hover** the image icon — so you can see what the top glamour
+looks like without leaving the game. Older entries logged before this feature, or drops where no
+cover image was found, simply show a dimmed icon with no preview.
 
 History **persists across game sessions** (it is stored on disk, capped at the most recent 500
 entries). Use **Clear** to empty it.
