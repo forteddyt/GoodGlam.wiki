@@ -9,7 +9,7 @@ recorded for you.
 | Command | What it does |
 |---|---|
 | `/goodglam` | Open (toggle) the **GoodGlam window**, landing on the **History** tab. |
-| `/goodglam config` | Open the GoodGlam window (alias: `/goodglam settings`, `/goodglam history`). Settings is a tab within it. |
+| `/goodglam config` | Open the GoodGlam window (alias: `/goodglam settings`, `/goodglam history`). Settings and Filters are tabs within it. |
 | `/goodglam history` | Open the GoodGlam window (same as `/goodglam` with no argument). |
 
 ### Debug commands
@@ -26,9 +26,9 @@ These are handy for testing without waiting for a real drop. Output goes to the 
 
 ## The GoodGlam window
 
-GoodGlam presents a **single window with two tabs**: **History** and **Settings**. Every entry
-point (the slash command, the Dalamud config gear, and the floating logo) opens this window on the
-**History** tab; switch to **Settings** via the tab bar.
+GoodGlam presents a **single window with four tabs**: **History**, **Filters**, **Settings**, and
+**About**. Every entry point (the slash command, the Dalamud config gear, and the floating logo)
+opens this window on the **History** tab; switch to the others via the tab bar.
 
 ### History tab
 
@@ -42,12 +42,25 @@ Qualifying drops are logged to a **persistent, scrollable history** (newest firs
 History **persists across game sessions** (it is stored on disk, capped at the most recent 500
 entries). Use **Clear** to empty it.
 
+### Filters tab
+
+The **loves threshold** (what counts as *popular*) sits at the top, followed by the full **Eorzea
+Collection filter set** — Gender, Race, Intended for, Date submitted, Min/Max level, Classification,
+Style, Theme, Color, Exclude Mog Station, and Exclude seasonal — plus a **Reset filters** button that
+clears only the EC filters (not the loves threshold). These apply to every popularity check; see
+**[Configuration](Configuration)** for the full list.
+
 ### Settings tab
 
-Tune what counts as "popular", toggle the floating logo, and filter by EC criteria. See
-**[Configuration](Configuration)** for the full list. At the bottom is a **Feedback** section with a
-**Report Bug** button that opens GitHub's new-issue page with
-the bug-report form pre-selected — see **[Troubleshooting](Troubleshooting)**.
+Plugin configuration only: toggle the floating logo, the drop-notification master switch, and the
+**cache lifetime**, plus **Restore Defaults** (which resets every setting *and* all filters). See
+**[Configuration](Configuration)** for the full list.
+
+### About tab
+
+Shows the plugin **version**, the GoodGlam **logo**, a clickable link to the **GitHub repository**,
+and a **Report Bug** button that opens GitHub's new-issue page with the bug-report form pre-selected
+— see **[Troubleshooting](Troubleshooting)**.
 
 ## The floating logo & the glow
 
@@ -71,6 +84,6 @@ you and the drop is still in the history when you come back.
 
 ## Next steps
 
-- Tune what counts as "popular" and filter by EC criteria in the **Settings** tab
+- Tune what counts as "popular" in the **Settings** tab and narrow results in the **Filters** tab
   (**[Configuration](Configuration)**).
 - Not seeing drops you expect? See **[Troubleshooting](Troubleshooting)**.

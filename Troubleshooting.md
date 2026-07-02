@@ -51,8 +51,8 @@ see [Data transport](Data-Transport).
 
 ## Found a bug?
 
-The quickest way to report one is the **Report Bug** button in the plugin UI (in the **Feedback**
-section at the bottom of the Settings tab). It opens GitHub's new-issue
+The quickest way to report one is the **Report Bug** button in the plugin UI (on the **About**
+tab). It opens GitHub's new-issue
 page with the **bug-report form pre-selected**, which asks for the details we need to triage —
 including your **operating system**, which is especially useful since Eorzea Collection is reached
 differently on Windows than under Wine/Linux (see **[Data transport](Data-Transport)**).

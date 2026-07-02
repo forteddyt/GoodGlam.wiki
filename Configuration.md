@@ -1,22 +1,24 @@
 # Configuration
 
-Open the GoodGlam window with `/goodglam` (or by clicking the floating logo) and switch to the
-**Settings** tab. Every setting saves immediately. All settings persist across sessions.
+Open the GoodGlam window with `/goodglam` (or by clicking the floating logo). Plugin configuration
+lives on the **Settings** tab, while the **loves threshold** and the Eorzea Collection filters live
+on the **Filters** tab. Every setting saves immediately. All settings persist across sessions.
 
 ## Core settings
+
+These live on the **Settings** tab.
 
 | Setting | Default | Notes |
 |---|---|---|
 | **Enable drop notifications** | On | Master switch. When off, GoodGlam never checks dropped items or logs drops. |
 | **Show floating logo button** | On | Shows the small draggable in-game logo; click it to open the GoodGlam window. |
-| **Loves threshold** | 100 | Minimum "loves" a glamour must have for a drop to count as *popular*. Higher = pickier. Clamped to >= 0. |
 | **Cache lifetime (hours)** | 12 | How long a popularity result is reused before re-checking Eorzea Collection. Longer = fewer requests but slower to reflect new glamours. Clamped to **1-72** hours. |
 
-**Restore Defaults** reverts *every* GoodGlam setting (notifications, threshold, cache, and all
-filters) to its default.
+**Restore Defaults** (on the Settings tab) reverts *every* GoodGlam setting (notifications,
+threshold, cache, and all filters) to its default.
 
-At the bottom of the Settings tab is a small **Feedback** section with a **Report Bug** button. It
-opens GitHub's new-issue page with the bug-report form pre-selected (see
+The **About** tab shows the plugin version, the logo, a link to the GitHub repository, and a
+**Report Bug** button that opens GitHub's new-issue page with the bug-report form pre-selected (see
 **[Troubleshooting](Troubleshooting)**).
 
 ## What "popular" means
@@ -25,9 +27,17 @@ A dropped item counts as popular when **at least one glamour using it has >= the
 loves on Eorzea Collection, evaluated against the **filtered** result set (see below). The default
 threshold of 100 is a good starting point; raise it if you only care about standout glamours.
 
-## Eorzea Collection filters
+## Filters tab
 
-The filters mirror Eorzea Collection's own `/glamours` page and apply to **every** popularity check.
+These all live on the **Filters** tab. The **loves threshold** sits at the top and defines what
+counts as *popular*; the Eorzea Collection filters below it narrow which glamours are considered.
+
+| Setting | Default | Notes |
+|---|---|---|
+| **Loves threshold** | 100 | Minimum "loves" a glamour must have for a drop to count as *popular*. Higher = pickier. Clamped to >= 0. |
+
+The Eorzea Collection filters mirror EC's own `/glamours` page and apply to **every** popularity
+check.
 With everything left at its default, lookups behave exactly as if unfiltered - so you only need to
 touch these if you want to narrow what counts.
 
@@ -48,8 +58,8 @@ fresh lookup rather than reusing a differently-filtered result.
 | **Exclude Mog Station** | Off | Ignore glamours using Mog Station (cash-shop) items. |
 | **Exclude seasonal** | Off | Ignore glamours using limited seasonal event gear. |
 
-**Reset filters** clears only the filters above and keeps your notifications, threshold, and cache
-settings.
+**Reset filters** clears only the Eorzea Collection filters and keeps your loves threshold,
+notifications, and cache settings.
 
 ## Where settings live
 
