@@ -113,6 +113,15 @@ is attributable to one or the other. Both write coverage into the same `TestResu
 ReportGenerator merges into one report. On `main` the HTML report is published to GitHub Pages and a
 coverage badge is produced; on PRs the coverage summary is posted as a sticky comment.
 
+A separate lightweight `script-tests` job runs on `ubuntu-latest` and executes the **Pester** tests in
+`tests/scripts/` that cover the release helper scripts (`scripts/compute-version.ps1` and
+`scripts/build-repo-json.ps1`). They drive the scripts in a child `pwsh` with a fake `gh` on `PATH`
+(no network, no real releases), so they run anywhere `pwsh` is available - locally with:
+
+```bash
+pwsh -c "Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force; Invoke-Pester tests/scripts"
+```
+
 ## Releases & distribution
 
 GoodGlam is distributed through a **self-hosted Dalamud custom repository**: a plugin-master JSON at
