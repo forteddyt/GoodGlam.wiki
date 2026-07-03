@@ -6,20 +6,31 @@ runs on **both Windows and Linux**.
 ## Requirements
 
 - **.NET 10 SDK** (Windows or Linux).
-- The **Dalamud dev libraries**, referenced directly by the project. You supply them one of two ways:
-  - restore them into the repo-root `.dalamud/` folder (Windows, below), or
-  - point the `DALAMUD_HOME` environment variable at an existing dev-hooks folder (easiest on Linux).
+- The **Dalamud dev libraries**. The plugin project uses the **`Dalamud.NET.Sdk`**, which resolves
+  them automatically from the XIVLauncher dev-hooks folder for your OS, or from the `DALAMUD_HOME`
+  environment variable if set. You supply them one of two ways:
+  - have XIVLauncher installed so the SDK finds its dev hooks at the OS-default path, or
+  - point the `DALAMUD_HOME` environment variable at a dev-hooks folder (easiest on Linux, and how
+    you'd use a `.dalamud/` folder you restore yourself - see below).
 
-The project references Dalamud assemblies with `<Private>false</Private>` (they're provided by the
-Dalamud runtime in-game), so you do **not** redistribute them.
+The project references Dalamud assemblies with `Private=false` (supplied by the SDK; they're provided
+by the Dalamud runtime in-game), so you do **not** redistribute them.
 
-## Restore the Dalamud dev libraries (Windows)
+`src/GoodGlam/packages.lock.json` is committed so the no-internet official (Plogon/D17) build can
+restore from a pre-fetched package cache. If you change the plugin's NuGet dependencies, re-run
+`dotnet restore` and commit the updated lockfile.
+
+## Restore the Dalamud dev libraries into `.dalamud/` (optional)
+
+If you don't have XIVLauncher installed (e.g. CI), download the dev libraries and point
+`DALAMUD_HOME` at them:
 
 ```powershell
 # from the repo root
 New-Item -ItemType Directory -Force -Path .dalamud | Out-Null
 curl.exe -L -o .dalamud/latest.zip https://goatcorp.github.io/dalamud-distrib/latest.zip
 Expand-Archive -Path .dalamud/latest.zip -DestinationPath .dalamud -Force
+$env:DALAMUD_HOME = "$PWD\.dalamud"
 ```
 
 `.dalamud/`, `bin/`, and `obj/` are gitignored.
@@ -30,14 +41,18 @@ Expand-Archive -Path .dalamud/latest.zip -DestinationPath .dalamud -Force
 dotnet build src/GoodGlam/GoodGlam.csproj -c Release
 ```
 
-The plugin (`GoodGlam.dll`) and manifest (`GoodGlam.json`) are emitted to `src/GoodGlam/bin/Release/`.
+A **Release** build runs **DalamudPackager** (bundled by the SDK) and emits the plugin
+(`GoodGlam.dll`), the **manifest** (`GoodGlam.json`), and the packaged **`GoodGlam/latest.zip`** to
+`src/GoodGlam/bin/Release/`. A Debug build emits the manifest but no zip. The zip is clean - the
+Dalamud-provided assemblies are `Private=false`, so only GoodGlam's own files are bundled.
 
-> Prefer your own XIVLauncher dev hooks? Set `DALAMUD_HOME` to that folder and it's used instead of
-> `.dalamud/`.
+> Prefer your own XIVLauncher dev hooks? The SDK uses them automatically at the OS-default path; set
+> `DALAMUD_HOME` only to override that (e.g. to a restored `.dalamud/`).
 
 ## Build on Linux (XIVLauncher.Core)
 
-You don't need Windows. Point `DALAMUD_HOME` at the dev hooks XIVLauncher.Core already keeps on disk:
+You don't need Windows. The SDK finds the dev hooks XIVLauncher.Core keeps on disk automatically, or
+set `DALAMUD_HOME` explicitly:
 
 ```bash
 export DALAMUD_HOME="$HOME/.xlcore/dalamud/Hooks/dev"
@@ -88,12 +103,14 @@ cover the live EC client and transport). The plugin exposes internals to the tes
 
 ## CI & coverage
 
-CI runs on `windows-latest` (`.github/workflows/ci.yml`): it restores the Dalamud dev libs, builds
-`GoodGlam.slnx`, then runs the **unit** suite and the **live integration** suite as separate
-(blocking) steps so a failure is attributable to one or the other. Both write coverage into the same
-`TestResults/` dir, which ReportGenerator merges into one report. On `main` the HTML report is
-published to GitHub Pages and a coverage badge is produced; on PRs the coverage summary is posted as
-a sticky comment.
+CI runs on `windows-latest` (`.github/workflows/ci.yml`): it restores the Dalamud dev libs into
+`.dalamud/` and points `DALAMUD_HOME` at it so the SDK resolves them, builds `GoodGlam.slnx`,
+**verifies the packaged output** (asserts the manifest + `latest.zip` exist and the zip is clean, and
+uploads it as the `goodglam` artifact), then runs the **unit** suite and the **live
+integration** suite as separate (blocking) steps so a failure is attributable to one or the other.
+Both write coverage into the same `TestResults/` dir, which ReportGenerator merges into one report.
+On `main` the HTML report is published to GitHub Pages and a coverage badge is produced; on PRs the
+coverage summary is posted as a sticky comment.
 
 ## Project layout (high level)
 
