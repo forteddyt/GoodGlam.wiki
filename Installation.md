@@ -1,22 +1,56 @@
 # Installation
 
-GoodGlam is a **dev plugin**: it isn't distributed through the official Dalamud plugin repository, so
-you install it by pointing Dalamud at a locally built `GoodGlam.dll`.
+There are two ways to install GoodGlam:
+
+- **Custom (dev-channel) plugin repository** - the easiest: point Dalamud at GoodGlam's repository URL
+  and install/update it like any other plugin. **Recommended for most users.**
+- **Dev plugin from a built DLL** - build it yourself (or grab a CI artifact) and load the
+  `GoodGlam.dll` directly. See [Development](Development) to build it.
+
+GoodGlam is **not** (yet) in the official Dalamud plugin repository.
 
 > ⚠️ Third-party tools violate Square Enix's Terms of Service. Use at your own risk.
-
-If you want to build the DLL yourself, see **[Development](Development)**. This page assumes you
-already have a built `GoodGlam.dll` (from a CI artifact or your own build).
 
 ## Requirements
 
 - **FINAL FANTASY XIV** launched through **XIVLauncher** (Windows) or **XIVLauncher.Core** (Linux),
   with **Dalamud** enabled.
-- A built `GoodGlam.dll`. Building it requires the **.NET 10 SDK** - see [Development](Development).
 
 GoodGlam builds and runs on **both Windows and Linux**.
 
-## Load the dev plugin (Windows)
+## Install via custom repository (recommended)
+
+1. In-game, open Dalamud settings: type `/xlsettings`.
+2. Go to the **Experimental** tab.
+3. Under **Custom Plugin Repositories**, paste this URL into an empty row and click the **+** button:
+
+   ```
+   https://forteddyt.github.io/GoodGlam/repo.json
+   ```
+
+4. Click **Save and Close** (the save/reload icon).
+5. Open the plugin installer (`/xlplugins`), search for **GoodGlam**, and click **Install**.
+
+Updates then arrive automatically like any other plugin whenever a new release is published.
+
+### Stable vs. testing (dev) builds
+
+GoodGlam publishes two channels through that one URL:
+
+- **Stable** - the default. Cut manually by the maintainer; this is what you get out of the box.
+- **Testing (dev)** - a rolling build updated on every change merged to `main`, for trying the latest
+  work early. To receive it, in `/xlsettings` -> **Experimental** enable **Get plugin testing
+  builds**, then update GoodGlam from the installer. Turn it off to return to the stable channel.
+
+> 💡 On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
+> need `curl.exe`. See **[Data transport](Data-Transport)** for why.
+
+## Load a built DLL as a dev plugin (alternative)
+
+If you'd rather build GoodGlam yourself, see **[Development](Development)** for how to produce
+`GoodGlam.dll`, then load it directly.
+
+### Windows
 
 1. In-game, open Dalamud settings: type `/xlsettings`.
 2. Go to **Experimental** -> **Dev Plugin Locations**.
@@ -24,7 +58,7 @@ GoodGlam builds and runs on **both Windows and Linux**.
 4. Open the plugin installer (`/xlplugins`) -> **Dev Tools** / installed plugins, and enable
    **GoodGlam**.
 
-## Load the dev plugin (Linux / XIVLauncher.Core)
+### Linux / XIVLauncher.Core
 
 The steps are the same - XIVLauncher.Core maps your home directory into the Wine prefix, so a native
 Linux path to `GoodGlam.dll` works directly:
@@ -32,9 +66,6 @@ Linux path to `GoodGlam.dll` works directly:
 1. `/xlsettings` -> **Experimental** -> **Dev Plugin Locations**.
 2. Add the **Linux path** to the built `GoodGlam.dll`.
 3. Enable **GoodGlam** in the plugin installer.
-
-> 💡 On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
-> need `curl.exe`. See **[Data transport](Data-Transport)** for why.
 
 ## Verify it loaded
 

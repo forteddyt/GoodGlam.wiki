@@ -103,14 +103,60 @@ cover the live EC client and transport). The plugin exposes internals to the tes
 
 ## CI & coverage
 
-CI runs on `windows-latest` (`.github/workflows/ci.yml`): it restores the Dalamud dev libs into
-`.dalamud/` and points `DALAMUD_HOME` at it so the SDK resolves them, builds `GoodGlam.slnx`,
-**verifies the packaged output** (asserts the manifest + `latest.zip` exist and the zip is clean, and
-uploads it as the `goodglam` artifact), then runs the **unit** suite and the **live
-integration** suite as separate (blocking) steps so a failure is attributable to one or the other.
-Both write coverage into the same `TestResults/` dir, which ReportGenerator merges into one report.
-On `main` the HTML report is published to GitHub Pages and a coverage badge is produced; on PRs the
-coverage summary is posted as a sticky comment.
+CI runs on `windows-latest` (`.github/workflows/ci.yml`). The build/package steps live in a shared
+composite action (`.github/actions/build-plugin`) reused by the release workflow so the two never
+drift: it restores the Dalamud dev libs into `.dalamud/` and points `DALAMUD_HOME` at it so the SDK
+resolves them, builds `GoodGlam.slnx`, and **verifies the packaged output** (asserts the manifest +
+`latest.zip` exist and the zip is clean). CI then uploads that package as the `goodglam` artifact,
+runs the **unit** suite and the **live integration** suite as separate (blocking) steps so a failure
+is attributable to one or the other. Both write coverage into the same `TestResults/` dir, which
+ReportGenerator merges into one report. On `main` the HTML report is published to GitHub Pages and a
+coverage badge is produced; on PRs the coverage summary is posted as a sticky comment.
+
+## Releases & distribution
+
+GoodGlam is distributed through a **self-hosted Dalamud custom repository**: a plugin-master JSON at
+`https://forteddyt.github.io/GoodGlam/repo.json` (served from the `gh-pages` branch, alongside the
+coverage report). The install flow for users is in **[Installation](Installation)**.
+
+`.github/workflows/release.yml` drives two channels from that one URL:
+
+- **Dev (testing) channel - automatic.** Every push to `main` builds Release, stamps the version
+  `X.Y.Z.<run_number>` (always just ahead of stable), and refreshes a single rolling **`dev`
+  prerelease** whose `latest.zip` + manifest are re-attached each time. It lands in the repo.json
+  `TestingAssemblyVersion` field, so only users who enabled **Get plugin testing builds** receive it.
+- **Prod (stable) channel - manual.** A maintainer runs the workflow from the **Actions** tab
+  (**Release** -> **Run workflow**) or via `gh workflow run release.yml -f bump=<patch|minor|major>`.
+  The version is **auto-computed** from the latest stable tag and the chosen bump (never hand-typed),
+  guarded by strict monotonic + SemVer-format + tag-collision checks, then published as a permanent
+  **`vX.Y.Z`** release marked `--latest`. It lands in the repo.json `AssemblyVersion` field, visible
+  to everyone.
+
+Both jobs regenerate `repo.json` with `scripts/build-repo-json.ps1` and publish it to `gh-pages`
+(with `keep_files: true`, so it coexists with the coverage report). The generator reads the static
+fields from the built manifest and each channel's **version from that channel's uploaded manifest
+asset**, so the advertised version always matches exactly what ships in that channel's `latest.zip`.
+
+The version stamp flows all the way to the in-game **About** tab (Dalamud exposes it as
+`PluginInterface.Manifest.AssemblyVersion`), so the number a user sees is the build they installed.
+
+### How to cut a prod release
+
+1. Open the repo's **Actions** tab -> **Release** workflow -> **Run workflow**.
+2. Pick the branch (`main`) and the **bump** (`patch` / `minor` / `major`), then **Run workflow**.
+   (Or from a terminal: `gh workflow run release.yml --ref main -f bump=patch`.)
+3. Approve the run if the `release` environment has required reviewers configured (see below).
+
+The job computes the next `X.Y.Z`, builds it, tags/publishes `vX.Y.Z` as the latest release, and
+updates `repo.json`. Stable users get the update on their next plugin refresh.
+
+### Recommended repo settings
+
+- **`release` environment** (Settings -> Environments): add yourself as a **required reviewer** so a
+  prod release pauses for explicit approval. `workflow_dispatch` already requires repo write access;
+  this adds a hard gate on top.
+- **Tag protection rule** for `v*` (Settings -> Rules/Tags): prevents published `vX.Y.Z` tags from
+  being deleted or force-moved, keeping shipped versions immutable.
 
 ## Project layout (high level)
 
