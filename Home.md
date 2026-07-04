@@ -14,7 +14,7 @@ stays the project's entry point; everything deeper lives here.
 
 Start here if you just want to run the plugin.
 
-- **[Installation](Installation)** - requirements and loading GoodGlam as a dev plugin (Windows & Linux).
+- **[Installation](Installation)** - requirements and installing GoodGlam from Stable/Testing channels or as a local build (Windows & Linux).
 - **[Usage](Usage)** - commands, the GoodGlam window (History, Filters, Settings, and About tabs), the floating logo, and what the glow means.
 - **[Configuration](Configuration)** - the loves threshold, cache lifetime, and the Eorzea Collection filters.
 - **[Troubleshooting](Troubleshooting)** - nothing showing up? Start here.

@@ -59,7 +59,8 @@ export DALAMUD_HOME="$HOME/.xlcore/dalamud/Hooks/dev"
 dotnet build src/GoodGlam/GoodGlam.csproj -c Release
 ```
 
-Then load the built DLL as a dev plugin - see [Installation](Installation).
+Then load the built DLL as a local build (via Dalamud's Dev Plugin Locations) - see
+[Installation](Installation).
 
 ## Run the tests
 
@@ -130,11 +131,11 @@ coverage report). The install flow for users is in **[Installation](Installation
 
 `.github/workflows/release.yml` drives two channels from that one URL:
 
-- **Dev (testing) channel - automatic.** Every push to `main` builds Release, stamps the version
-  `X.Y.Z.<run_number>` (always just ahead of stable), and refreshes a single rolling **`dev`
+- **Testing channel - automatic.** Every push to `main` builds Release, stamps the version
+  `X.Y.Z.<run_number>` (always just ahead of stable), and refreshes a single rolling **`testing`
   prerelease** whose `latest.zip` + manifest are re-attached each time. It lands in the repo.json
   `TestingAssemblyVersion` field, so only users who enabled **Get plugin testing builds** receive it.
-- **Prod (stable) channel - manual.** A maintainer runs the workflow from the **Actions** tab
+- **Stable channel - manual.** A maintainer runs the workflow from the **Actions** tab
   (**Release** -> **Run workflow**) or via `gh workflow run release.yml -f bump=<patch|minor|major>`.
   The version is **auto-computed** from the latest stable tag and the chosen bump (never hand-typed),
   guarded by strict monotonic + SemVer-format + tag-collision checks, then published as a permanent
@@ -149,7 +150,7 @@ asset**, so the advertised version always matches exactly what ships in that cha
 The version stamp flows all the way to the in-game **About** tab (Dalamud exposes it as
 `PluginInterface.Manifest.AssemblyVersion`), so the number a user sees is the build they installed.
 
-### How to cut a prod release
+### How to cut a stable release
 
 1. Open the repo's **Actions** tab -> **Release** workflow -> **Run workflow**.
 2. Pick the branch (`main`) and the **bump** (`patch` / `minor` / `major`), then **Run workflow**.
@@ -162,7 +163,7 @@ updates `repo.json`. Stable users get the update on their next plugin refresh.
 ### Recommended repo settings
 
 - **`release` environment** (Settings -> Environments): add yourself as a **required reviewer** so a
-  prod release pauses for explicit approval. `workflow_dispatch` already requires repo write access;
+  stable release pauses for explicit approval. `workflow_dispatch` already requires repo write access;
   this adds a hard gate on top.
 - **Tag protection rule** for `v*` (Settings -> Rules/Tags): prevents published `vX.Y.Z` tags from
   being deleted or force-moved, keeping shipped versions immutable.

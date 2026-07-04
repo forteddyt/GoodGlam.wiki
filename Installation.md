@@ -2,9 +2,9 @@
 
 There are two ways to install GoodGlam:
 
-- **Custom (dev-channel) plugin repository** - the easiest: point Dalamud at GoodGlam's repository URL
-  and install/update it like any other plugin. **Recommended for most users.**
-- **Dev plugin from a built DLL** - build it yourself (or grab a CI artifact) and load the
+- **Custom plugin repository (Stable + Testing channels)** - the easiest: point Dalamud at GoodGlam's
+  repository URL and install/update it like any other plugin. **Recommended for most users.**
+- **Local build from a built DLL** - build it yourself (or grab a CI artifact) and load the
   `GoodGlam.dll` directly. See [Development](Development) to build it.
 
 GoodGlam is **not** (yet) in the official Dalamud plugin repository.
@@ -33,22 +33,22 @@ GoodGlam builds and runs on **both Windows and Linux**.
 
 Updates then arrive automatically like any other plugin whenever a new release is published.
 
-### Stable vs. testing (dev) builds
+### Stable vs. Testing builds
 
 GoodGlam publishes two channels through that one URL:
 
 - **Stable** - the default. Cut manually by the maintainer; this is what you get out of the box.
-- **Testing (dev)** - a rolling build updated on every change merged to `main`, for trying the latest
+- **Testing** - a rolling build updated on every change merged to `main`, for trying the latest
   work early. To receive it, in `/xlsettings` -> **Experimental** enable **Get plugin testing
   builds**, then update GoodGlam from the installer. Turn it off to return to the stable channel.
 
 > 💡 On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
 > need `curl.exe`. See **[Data transport](Data-Transport)** for why.
 
-## Load a built DLL as a dev plugin (alternative)
+## Load a local build DLL (alternative)
 
 If you'd rather build GoodGlam yourself, see **[Development](Development)** for how to produce
-`GoodGlam.dll`, then load it directly.
+`GoodGlam.dll`, then load it directly through Dalamud's **Dev Plugin Locations**.
 
 ### Windows
 
