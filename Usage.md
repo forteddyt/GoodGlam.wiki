@@ -35,7 +35,7 @@ opens this window on the **History** tab; switch to the others via the tab bar.
 
 Qualifying drops are logged to a **persistent, scrollable history** (newest first). Each row shows:
 
-- the **timestamp** of the drop,
+- the FFXIV **equipment piece** (such as Body, Hands, or Main Hand),
 - the **item name**,
 - the **loves count** for the currently selected glamour,
 - a small **image icon** whose **hover reveals a preview** of the selected glamour's cover image, and
@@ -47,6 +47,11 @@ to move to the next rank and **right-click** to move to the previous rank. The p
 the current rank and both controls; an unavailable direction is greyed out at rank 1 or the final
 available rank. Navigation does not wrap around. Changing rank also updates the row's loves count,
 glamour name/link, and cover image, and the selected rank persists across game sessions.
+
+Use a row's **View** action to open **Drop Details** over the GoodGlam window. The details show when
+the drop was detected and the duty where it appeared; if the duty could not be resolved, it is shown
+as **Unknown**. Press **Escape**, use **Close**, click outside the details, or switch to another
+GoodGlam tab to close the details without closing GoodGlam.
 
 Preview images begin loading on the first hover. GoodGlam preloads nearby ranks, keeps up to five
 image loads active at once, and extends the loaded range as you click forward or backward. If you
