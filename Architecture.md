@@ -88,6 +88,7 @@ concrete data source or HTTP mechanism:
 - The active filter selection is folded into the popularity cache key, so a filter change never serves
   a stale, differently-filtered result.
 
-Cover images remain an in-memory UI cache. Hovering a Preview icon submits a nearby-rank preload
-batch to a global scheduler capped at five active image loads. Pending work is reprioritized toward
-the most recently hovered row without cancelling downloads that have already started.
+Cover images remain in a bounded in-memory UI cache: a 20-entry least-recently-used working set plus
+at most five active loads. Hovering a Preview icon submits a nearby-rank preload batch; pending work
+is reprioritized toward the most recently hovered row without cancelling downloads that have already
+started.
