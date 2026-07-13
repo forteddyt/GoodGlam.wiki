@@ -36,9 +36,10 @@ opens this window on the **History** tab; switch to the others via the tab bar.
 Qualifying drops are logged to a **persistent, scrollable history** (newest first). Each row shows:
 
 - the FFXIV **equipment piece** (such as Body, Hands, or Main Hand),
-- the **item name**,
 - the **loves count** for the currently selected glamour,
-- a small **image icon** whose **hover reveals a preview** of the selected glamour's cover image, and
+- the **item name**,
+- a small **image icon** whose **hover reveals a preview** of the selected glamour's cover image,
+- the currently selected glamour **rank**, and
 - a **clickable glamour name** that opens that selected glamour's Eorzea Collection page in your
   browser.
 
