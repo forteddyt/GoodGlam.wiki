@@ -37,16 +37,25 @@ Qualifying drops are logged to a **persistent, scrollable history** (newest firs
 
 - the **timestamp** of the drop,
 - the **item name**,
-- the **top loves count** for the most-loved glamour using it,
-- a small **image icon** whose **hover reveals a preview** of the top glamour's cover image, and
-- a **clickable glamour name** that opens the Eorzea Collection page in your browser.
+- the **loves count** for the currently selected glamour,
+- a small **image icon** whose **hover reveals a preview** of the selected glamour's cover image, and
+- a **clickable glamour name** that opens that selected glamour's Eorzea Collection page in your
+  browser.
 
-The cover preview is **hidden until you hover** the image icon — so you can see what the top glamour
-looks like without leaving the game. Older entries logged before this feature, or drops where no
-cover image was found, simply show a dimmed icon with no preview.
+GoodGlam keeps up to the **top 10 glamours** for each drop. While hovering the image icon, **left-click**
+to move to the next rank and **right-click** to move to the previous rank. The preview header shows
+the current rank and both controls; an unavailable direction is greyed out at rank 1 or the final
+available rank. Navigation does not wrap around. Changing rank also updates the row's loves count,
+glamour name/link, and cover image, and the selected rank persists across game sessions.
 
-History **persists across game sessions** (it is stored on disk, capped at the most recent 500
-entries). Use **Clear** to empty it.
+Preview images begin loading on the first hover. GoodGlam preloads nearby ranks, keeps up to five
+image loads active at once, and extends the loaded range as you click forward or backward. If you
+quickly move between several rows, pending images for the most recently hovered row are prioritized;
+loads already in progress are allowed to finish. Drops where a selected glamour has no cover image
+show **No preview available**, but you can still click through its other ranked glamours.
+
+History and each row's selected rank **persist across game sessions** (they are stored on disk,
+capped at the most recent 500 entries). Use **Clear** to empty it.
 
 ### Filters tab
 

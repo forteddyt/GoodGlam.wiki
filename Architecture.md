@@ -58,11 +58,12 @@ hints, not an exhaustive map - read the code for the current detail.
 - **Loot detection** - hooks the Need/Greed/Pass roll window and reads the rollable items as they appear
   (no packet capture), de-duplicated by each drop's chest-slot identity so it stays deduplicated across a
   window close/reopen while genuinely new drops still register.
-- **Glam / Eorzea Collection integration** - resolves each item to a name and slot, looks up its
-  most-loved glamour on Eorzea Collection, applies your filters, caches the result, and decides
-  whether it clears your threshold.
-- **History / notification** - keeps a persistent, capped history of popular drops and a shared
-  "unseen popular drop" signal that drives the logo glow.
+- **Glam / Eorzea Collection integration** - resolves each item to a name and slot, captures up to
+  ten ranked glamours from Eorzea Collection, applies your filters, caches the result, and uses rank
+  1's loves count to decide whether the item clears your threshold.
+- **History / notification** - keeps a persistent, capped history of popular drops, including each
+  row's ranked glamours and selected rank, plus a shared "unseen popular drop" signal that drives the
+  logo glow.
 - **UI** - the single GoodGlam window (History, Filters, Settings, and About tabs) and the floating logo.
 - **Plugin wiring** - the composition root that builds these pieces, registers the `/goodglam`
   command, and connects Dalamud's UI hooks.
@@ -82,6 +83,11 @@ concrete data source or HTTP mechanism:
 ## Configuration & persistence
 
 - Settings are saved via Dalamud's plugin config system.
-- The drop history lives in a separate JSON file, so clearing history never affects settings.
+- The drop history and each row's selected glamour rank live in a separate JSON file, so clearing
+  history never affects settings.
 - The active filter selection is folded into the popularity cache key, so a filter change never serves
   a stale, differently-filtered result.
+
+Cover images remain an in-memory UI cache. Hovering a Preview icon submits a nearby-rank preload
+batch to a global scheduler capped at five active image loads. Pending work is reprioritized toward
+the most recently hovered row without cancelling downloads that have already started.
