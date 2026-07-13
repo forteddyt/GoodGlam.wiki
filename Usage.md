@@ -35,11 +35,16 @@ opens this window on the **History** tab; switch to the others via the tab bar.
 
 Qualifying drops are logged to a **persistent, scrollable history** (newest first). Each row shows:
 
-- the **timestamp** of the drop,
+- the FFXIV **equipment piece** (such as Body, Hands, or Main Hand),
 - the **item name**,
 - the **top loves count** for the most-loved glamour using it,
 - a small **image icon** whose **hover reveals a preview** of the top glamour's cover image, and
 - a **clickable glamour name** that opens the Eorzea Collection page in your browser.
+
+Use a row's **View** action to open **Drop Details** over the GoodGlam window. The details show when
+the drop was detected and the duty where it appeared; if the duty could not be resolved, it is shown
+as **Unknown**. Press **Escape**, use **Close**, click outside the details, or switch to another
+GoodGlam tab to close the details without closing GoodGlam.
 
 The cover preview is **hidden until you hover** the image icon — so you can see what the top glamour
 looks like without leaving the game. Older entries logged before this feature, or drops where no
