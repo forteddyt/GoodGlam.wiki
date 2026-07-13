@@ -45,9 +45,9 @@ Qualifying drops are logged to a **persistent, scrollable history** (newest firs
 
 GoodGlam keeps up to the **top 10 glamours** for each drop. While hovering the image icon, **left-click**
 to move to the next rank and **right-click** to move to the previous rank. The preview header shows
-the current rank and both controls; an unavailable direction is greyed out at rank 1 or the final
-available rank. Navigation does not wrap around. Changing rank also updates the row's loves count,
-glamour name/link, and cover image, and the selected rank persists across game sessions.
+the current rank, and a centered footer reads **Navigation: Left/Right Click**. Navigation does not
+wrap around. Changing rank also updates the row's loves count, glamour name/link, and cover image,
+and the selected rank persists across game sessions.
 
 Use a row's **View** action to open **Drop Details** over the GoodGlam window. The details show when
 the drop was detected and the duty where it appeared; if the duty could not be resolved, it is shown
