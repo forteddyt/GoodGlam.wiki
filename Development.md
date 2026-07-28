@@ -96,8 +96,22 @@ cover the live EC client and transport). The plugin exposes internals to the tes
   needs FFXIV game data and can't run in CI. From a known game item ID they exercise the real EC
   bridge, the loves scrape, and the notify threshold.
 - They are **blocking and live**: a sustained EC outage fails the build. To absorb transient blips
-  they retry with backoff, run serially (one xUnit collection), and a reachability probe fails fast
-  with a clear message when EC can't be reached at all.
+  they retry with capped exponential backoff **plus jitter** (8 attempts, ~67-90s of backoff under a
+  150s wall-clock budget - see `RetryPolicy` in `LiveEc.cs`), run serially (one xUnit collection),
+  and a reachability probe gates the suite so an unreachable EC fails once, up front.
+- **When the probe fails it posts a post-mortem**, not just "unreachable": it re-probes with a
+  diagnostic request that keeps the status line and Cloudflare headers (`cf-ray`, `cf-mitigated`)
+  plus a body snippet, and names the cause when it recognises one. The plugin's transport collapses
+  every failure to `null` by design, so without this the assertion message can't tell a Cloudflare
+  bot challenge apart from an EC outage or a real bridge regression.
+- **The most common red build is not a regression.** Eorzea Collection's Cloudflare edge serves a
+  managed bot challenge (HTTP 403 + `cf-mitigated: challenge` + a "Just a moment..." body) to some
+  GitHub-hosted runner egress IPs. It hits every transport alike - in-process HTTP and `curl.exe`
+  are challenged identically, because this is IP reputation rather than a TLS fingerprint - and the
+  same request succeeds from a residential IP. The backoff window above absorbs the short episodes;
+  for a longer one, **re-run the job**, which usually lands on a different runner IP.
+- The harness itself (`Harness/`) is covered by ordinary offline tests that sit **outside** the
+  live-EC collection, so they still pass - and stay trustworthy - while EC is blocking us.
 - The **resolve** half is verified **manually in-game**: with the plugin loaded, run
   `/goodglam check <itemId>` (a numeric game item ID) and confirm the logged resolved name/slot,
   EC bridge, and loves outcome. Lower `LovesThreshold` first if you want a history entry logged.
