@@ -31,6 +31,10 @@ see [Data transport](Data-Transport).
 - Results are **cached** per item + filter set for the **cache lifetime** (default 12h). If a glamour
   recently crossed your threshold, you may be seeing a cached miss - lower the cache lifetime or wait
   for it to expire.
+- A lookup that **couldn't reach Eorzea Collection** is no longer cached, so a temporary block or
+  network blip won't keep an item marked unpopular until the cache expires - the next drop of that
+  item retries. If lookups are failing rather than merely returning nothing, the log says so; see
+  [Nothing reaches Eorzea Collection](#nothing-reaches-eorzea-collection).
 
 ## Verify the glow/notification path
 
