@@ -42,8 +42,9 @@ GoodGlam publishes two channels through that one URL:
   work early. To receive it, in `/xlsettings` -> **Experimental** enable **Get plugin testing
   builds**, then update GoodGlam from the installer. Turn it off to return to the stable channel.
 
-> 💡 On Linux GoodGlam reaches Eorzea Collection with the in-process HTTP client and does **not**
-> need `curl.exe`. See **[Data transport](Data-Transport)** for why.
+> 💡 GoodGlam reaches Eorzea Collection with an in-process HTTP client on every platform - native
+> Windows, Wine and Linux alike - with no external tools required. See
+> **[Data transport](Data-Transport)** for the details.
 
 ## Load a local build DLL (alternative)
 

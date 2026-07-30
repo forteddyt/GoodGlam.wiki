@@ -7,8 +7,8 @@ fits together see [Architecture](Architecture).
 ## Before you start
 
 - GoodGlam can be run as a **local build** loaded manually via Dalamud's Dev Plugin Locations (it
-  isn't published to the official Dalamud repository). The current Windows transport shells out to
-  `curl.exe`, so keep networking changes in mind here - see [Data transport](Data-Transport).
+  isn't published to the official Dalamud repository). Eorzea Collection only answers HTTP/2, so
+  keep networking changes in mind here - see [Data transport](Data-Transport).
 - Product-direction / roadmap decisions are tracked in the repository's **Issues** (and Projects),
   **not** in the codebase. Please don't add status/handoff or roadmap docs to the repo. The fastest
   way to float a feature idea is the **Suggest Feature** button on the plugin's **About** tab — it

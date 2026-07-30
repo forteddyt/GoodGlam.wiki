@@ -77,8 +77,8 @@ concrete data source or HTTP mechanism:
   Eorzea Collection client; it could be swapped for a client that reads a pre-built static index (see
   the static-index discussion in [Data transport](Data-Transport)) without touching the
   loot/resolver/notify code.
-- **`IEcTransport`** abstracts *how Eorzea Collection is reached* (managed `HttpClient` first, with a
-  `curl.exe` fallback). See [Data transport](Data-Transport) for why.
+- **`IEcTransport`** abstracts *how Eorzea Collection is reached* (a single in-process
+  `HttpClient`, on every platform). See [Data transport](Data-Transport) for why EC needs care.
 
 ## Configuration & persistence
 

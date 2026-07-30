@@ -1,97 +1,65 @@
 # Data transport
 
-Eorzea Collection (EC) has **no public API**, and the way GoodGlam talks to it differs by platform.
-This page explains why - it's the single biggest "gotcha" in the project. GoodGlam hides the
-difference behind a transport seam (`IEcTransport`).
+Eorzea Collection (EC) has **no public API**, so GoodGlam scrapes two endpoints over plain HTTP.
+It reaches them through a transport seam (`IEcTransport`) with a single implementation: an
+in-process `HttpClient`, on every platform.
 
-## The problem: Cloudflare TLS fingerprinting
+That seam once had a second implementation - a `curl.exe` subprocess for native Windows. This page
+explains why that existed, why it turned out to be unnecessary, and the one rule that actually
+matters now.
 
-On **native Windows**, EC's Cloudflare WAF **hard-blocks .NET's managed HTTP stacks**. Both
-`SocketsHttpHandler` and `WinHttpHandler` get a `403` - even with full browser-like headers -
-because Cloudflare fingerprints the **TLS ClientHello** (JA3/JA4), not the headers. You cannot
-header-spoof your way past it.
+## The rule that matters: EC refuses HTTP/1.1
 
-The system **`curl.exe`** (libcurl/Schannel, shipped with Windows 10 1803+) produces a TLS handshake
-Cloudflare **accepts**, so on Windows GoodGlam shells out to it via `System.Diagnostics.Process`.
-Dalamud does not sandbox plugins, so `Process.Start` is allowed.
+EC's Cloudflare edge answers **HTTP/2** and returns **403** to **HTTP/1.1**. That's the whole story,
+so every request pins HTTP/2 (`EcRequest.PinHttp2`).
 
-## The twist: Linux/Wine is the opposite
+.NET's `HttpClient` defaults to HTTP/1.1, which is why managed HTTP appeared to be "blocked".
 
-Under **XIVLauncher.Core (Wine) on Linux** the situation inverts:
+## What the block was mistakenly attributed to
 
-- there is **no `curl.exe`** in the Wine prefix (launching a native `curl` via `Process.Start`
-  fails), but
-- the in-process .NET `HttpClient` **reaches EC fine** - Wine's TLS goes through GnuTLS/OpenSSL, a
-  fingerprint Cloudflare accepts (`HTTP 200`, verified against the live site).
+The original design read the 403 as Cloudflare **fingerprinting .NET's TLS ClientHello** (JA3/JA4)
+on native Windows, and worked around it by shelling out to the system `curl.exe`, whose Schannel
+handshake Cloudflare accepted. Under Wine the situation looked inverted - no `curl.exe` in the
+prefix, but in-process HTTP worked - so the transport tried managed first and fell back to curl.
 
-So neither approach works everywhere: Windows needs `curl.exe`, Linux needs in-process HTTP.
+That diagnosis was wrong, and one experiment separates the two explanations. Take a **single curl
+binary** (one TLS stack, one fingerprint) and vary only the HTTP version:
 
-## The solution: try managed first, fall back to curl
+| request | result |
+|:---|:---|
+| negotiated HTTP/2 (ALPN) | **200** |
+| `--http1.1` | **403** |
+| `--http1.1`, curl's default UA | 403 |
+| `--http1.1`, Firefox UA | 403 |
 
-Rather than sniff the OS, the transport seam is a **composite** that wraps two strategies:
+Same handshake either way, so the discriminator is the **HTTP version**, not the TLS fingerprint
+and not the User-Agent. Wine appeared to "work" only because of unrelated defaults, not a friendlier
+fingerprint.
 
-1. Try the **managed transport** (in-process `HttpClient`) first - works under Wine and most
-   platforms.
-2. If it comes back blocked (Cloudflare `403`), fall back to the **curl transport** (`curl.exe`).
-3. Whichever last succeeded becomes the primary path, so steady-state traffic uses one working
-   transport instead of probing every time.
+## Why the subprocess is gone
 
-This is **self-correcting**: `curl.exe` is spawned only on native Windows where managed HTTP is
-blocked, and is dropped automatically if Cloudflare ever stops fingerprinting .NET's stack - no Wine
-detection required.
+Once requests pin HTTP/2, the in-process client works everywhere - including native Windows, which
+CI verifies on every run (see below). That alone leaves the subprocess with no job. Two further
+findings settled it:
 
-> **A transport only counts as succeeding when the response says so.** curl exits `0` for any
-> transfer it *completed*, and a Cloudflare challenge is - as far as curl is concerned - a perfectly
-> successful download of a block page. Exit code alone therefore cannot tell a usable body from a
-> refusal, so the curl transport asks curl to append the response status (`--write-out`), splits it
-> back off, and reports anything outside `2xx` as no answer. Without that check a block page is
-> handed to the scraper, which finds no glamours in it and reports the item as having **zero
-> loves** - and, because "success" also flips the preferred transport, the composite would wrongly
-> pin itself to curl.
+- **Windows' bundled `curl.exe` cannot reach EC at all.** `C:\Windows\System32\curl.exe` is built
+  without HTTP/2 (`libcurl/8.16.0 Schannel zlib WinIDN` - no nghttp2), so it can only offer
+  `http/1.1` in ALPN, which EC refuses. The fallback could never have worked on a stock install.
+- **It had also been silently inert.** When the HTTP/2 pin was introduced, `--http2` was added to the
+  curl arguments too. curl rejects an unsupported protocol option *while parsing arguments*, exiting
+  `2` without issuing a request - so on native Windows the fallback made no requests at all.
 
-> **Don't force `--http2` on the curl path.** EC's edge does refuse HTTP/1.1, but curl already
-> negotiates HTTP/2 over TLS via ALPN whenever its libcurl was built with it, so the flag adds
-> nothing where it works. Where it *doesn't* work it is fatal: curl rejects an unsupported protocol
-> option while parsing arguments, exiting `2` without issuing a request. That silently disabled the
-> curl path entirely on Windows. Dropping the flag restores the request - though see below for
-> whether EC then answers it. `CurlTransportTests` runs against the stock Windows binary on CI to
-> keep the argument list honest.
+Removing it also retires the subprocess costs: no process-spawn per lookup, and nothing that looks
+unusual to AV/EDR when spawned from the game.
 
-## Status: the curl fallback no longer reaches EC on stock Windows
+## How we keep Windows working
 
-Two independently verified facts now collide:
+The plugin ships on Windows, so "managed HTTP works on native Windows" is not an assumption - the
+**integration suite runs on `windows-latest` in CI** and drives the real client against live EC with
+no fallback present. If in-process HTTP ever stops reaching EC from native Windows, that job fails.
 
-- `C:\Windows\System32\curl.exe` is built **without HTTP/2** (on windows-latest:
-  `libcurl/8.16.0 Schannel zlib/1.3.1 WinIDN` - no nghttp2). A libcurl without HTTP/2 advertises
-  only `http/1.1` in ALPN, so *every* request it makes is HTTP/1.1.
-- EC's edge **refuses HTTP/1.1 outright** - negotiated HTTP/2 returns `200`, forced HTTP/1.1
-  returns `403`, regardless of User-Agent.
-
-So on a stock Windows install the subprocess fallback receives a `403` and can never produce a
-body. It now reports that honestly (as a blocked response) rather than aborting silently, but it is
-not a working route.
-
-This also undermines the original premise above. The block was attributed to Cloudflare
-fingerprinting **.NET's TLS ClientHello**, but the same curl binary gets `403` on HTTP/1.1 and `200`
-on HTTP/2 - so what EC actually refuses is the **HTTP version**, not the TLS stack. That is
-consistent with the in-process transport being fixed simply by pinning HTTP/2, and with .NET
-reaching EC successfully from a native-Windows runner once it does. If managed HTTP/2 works on
-Windows, the subprocess has no remaining job.
-
-## Reaching EC vs. finding nothing
-
-These two outcomes look alike but must never be confused:
-
-- **EC answered, and there is nothing to report** - the item isn't catalogued, or it has no
-  glamours. An ordinary negative result: `null` / an empty popularity.
-- **EC never answered** - blocked, empty, or an unparseable (non-JSON) reply. This raises
-  `EcUnavailableException`.
-
-The distinction is what keeps a temporary block from becoming a lasting wrong answer. Results are
-cached (below), so when both cases collapsed into "empty" a single Cloudflare block was stored as a
-genuine *zero loves* verdict and repeated for the whole cache TTL - up to 12 hours - even after EC
-became reachable again. Failing loudly instead means the lookup is simply not cached, and the next
-drop of that item asks EC again.
+If EC does refuse a request, the log names the cause rather than reporting a bare status: a
+`cf-mitigated` challenge, or a request that ended up on HTTP/1.1 (see `ManagedHttpTransport`).
 
 ## The two EC requests
 
@@ -105,25 +73,31 @@ Both go through the transport seam; the Eorzea Collection client builds and pars
 Results are cached per game item ID **+ filter signature** to stay polite to EC (see
 [Configuration](Configuration)).
 
-## Known trade-offs of the curl path (Windows)
+## Reaching EC vs. finding nothing
 
-- A child process spawned from the game can look unusual to **AV/EDR**.
-- There's per-lookup process-spawn overhead.
-- It gets **no coverage from the live integration suite**, because it only activates once managed
-  HTTP is blocked - which never happens on CI, where the runner's in-process client reaches EC
-  fine. `CurlTransportTests` therefore drives the real curl binary against a throwaway loopback
-  listener, which is the only automated coverage this path has.
+These two outcomes look alike but must never be confused:
+
+- **EC answered, and there is nothing to report** - the item isn't catalogued, or it has no
+  glamours. An ordinary negative result: `null` / an empty popularity.
+- **EC never answered** - blocked, empty, or an unparseable (non-JSON) reply. This raises
+  `EcUnavailableException`.
+
+The distinction is what keeps a temporary block from becoming a lasting wrong answer. Results are
+cached, so when both cases collapsed into "empty" a single Cloudflare block was stored as a genuine
+*zero loves* verdict and repeated for the whole cache TTL - up to 12 hours - even after EC became
+reachable again. Failing loudly instead means the lookup is simply not cached, and the next drop of
+that item asks EC again.
 
 ## A cleaner direction (not a commitment)
 
-Because in-process .NET `HttpClient` **can** reach GitHub static hosting
-(`raw.githubusercontent.com`, `*.github.io`) even on Windows - only EC itself is blocked there - a
-viable alternative is to move the scraping **off the client**:
+Because in-process .NET `HttpClient` can reach GitHub static hosting
+(`raw.githubusercontent.com`, `*.github.io`) without ever being challenged, a viable alternative is
+to move the scraping **off the client**:
 
-- a scheduled job (e.g. GitHub Actions, where `curl` runs fine) crawls EC and builds a compact static
+- a scheduled job (e.g. GitHub Actions) crawls EC and builds a compact static
   JSON index (`xivApiId -> { loves, glamId }`),
 - the plugin then just **downloads that static file in-process** and does in-memory lookups - no
-  subprocess, no in-game scraping.
+  in-game scraping, and no exposure to per-IP Cloudflare challenges.
 
 Thanks to the `IGlamSource` seam (see [Architecture](Architecture#key-seams)), such a static-index
 client could replace the live Eorzea Collection client without touching the loot/resolver/notify

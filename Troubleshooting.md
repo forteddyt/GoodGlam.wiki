@@ -46,11 +46,15 @@ see [Data transport](Data-Transport).
 
 ## Nothing reaches Eorzea Collection
 
-- **On Linux (XIVLauncher.Core / Wine):** GoodGlam uses the in-process HTTP client; no `curl.exe`
-  needed.
-- **On native Windows:** Eorzea Collection's Cloudflare protection blocks .NET's HTTP stack, so
-  GoodGlam falls back to the system `curl.exe` (shipped with Windows 10 1803+). If that file is
-  missing or blocked by AV/EDR, EC lookups can't complete on Windows.
+- GoodGlam uses a single **in-process HTTP client** on every platform (native Windows, Wine and
+  Linux alike). There is no `curl.exe` subprocess any more, so nothing here depends on an external
+  binary or on AV/EDR allowing one.
+- **A `403` is usually not your fault.** Cloudflare challenges some egress IPs; the log says
+  `Cloudflare challenge for this IP`. It's tied to the address, not to your setup, so it typically
+  clears by itself - a VPN toggle or a different connection can change the outcome.
+- If the log instead mentions the request **falling back to HTTP/1.1**, that's the other refusal:
+  EC only answers HTTP/2. Something in the path (a proxy or TLS-inspecting security product) is
+  preventing HTTP/2 from being negotiated.
 - Full background is in **[Data transport](Data-Transport)**.
 
 ## Found a bug?

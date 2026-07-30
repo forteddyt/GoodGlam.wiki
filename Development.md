@@ -106,10 +106,10 @@ cover the live EC client and transport). The plugin exposes internals to the tes
   bot challenge apart from an EC outage or a real bridge regression.
 - **The most common red build is not a regression.** Eorzea Collection's Cloudflare edge serves a
   managed bot challenge (HTTP 403 + `cf-mitigated: challenge` + a "Just a moment..." body) to some
-  GitHub-hosted runner egress IPs. It hits every transport alike - in-process HTTP and `curl.exe`
-  are challenged identically, because this is IP reputation rather than a TLS fingerprint - and the
-  same request succeeds from a residential IP. The backoff window above absorbs the short episodes;
-  for a longer one, **re-run the job**, which usually lands on a different runner IP.
+  egress IPs. It's IP reputation rather than anything about the request, so no transport or TLS
+  change gets past it. Datacenter ranges (CI runners) are hit most often, but residential addresses
+  aren't exempt. The backoff window above absorbs the short episodes; for a longer one, **re-run the
+  job**, which also lands on a different runner IP.
 - The harness itself (`Harness/`) is covered by ordinary offline tests that sit **outside** the
   live-EC collection, so they still pass - and stay trustworthy - while EC is blocking us.
 - The **resolve** half is verified **manually in-game**: with the plugin loaded, run
