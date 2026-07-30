@@ -54,12 +54,22 @@ unusual to AV/EDR when spawned from the game.
 
 ## How we keep Windows working
 
-The plugin ships on Windows, so "managed HTTP works on native Windows" is not an assumption - the
-**integration suite runs on `windows-latest` in CI** and drives the real client against live EC with
-no fallback present. If in-process HTTP ever stops reaching EC from native Windows, that job fails.
+The plugin ships on Windows, so "managed HTTP works on native Windows" shouldn't rest on assumption.
+It was established directly: a diagnostic probe run from a `windows-latest` runner reported
+`negotiated : HTTP/2.0` against live EC, using the plugin's own request builder and with no fallback
+transport present.
 
-If EC does refuse a request, the log names the cause rather than reporting a bare status: a
-`cf-mitigated` challenge, or a request that ended up on HTTP/1.1 (see `ManagedHttpTransport`).
+That evidence is a point-in-time check rather than a standing guard. CI no longer contacts EC at all
+(see the wiki **Development** page for why), so nothing continuously re-verifies reachability from
+Windows - a deliberate trade, since the live check was gated on Cloudflare's willingness to serve a
+CI runner and so failed for reasons unrelated to the code. What CI does still guarantee on Windows
+is that the request is built correctly: `ManagedHttpTransportTests` pins the HTTP/2 version, the
+version policy, and the headers, which is the part a regression would actually break.
+
+If EC refuses a request, the log names the cause rather than reporting a bare status: a
+`cf-mitigated` challenge, or a request that ended up on HTTP/1.1 (see `ManagedHttpTransport`). With
+no second transport to fall back to, that message is the whole diagnosis, so both branches are
+covered by tests.
 
 ## The two EC requests
 
