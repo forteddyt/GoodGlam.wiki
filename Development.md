@@ -64,55 +64,50 @@ Then load the built DLL as a local build (via Dalamud's Dev Plugin Locations) - 
 
 ## Run the tests
 
-The solution (`GoodGlam.slnx`) includes the plugin and two test projects:
+The solution (`GoodGlam.slnx`) includes the plugin and a single test project:
 
-- **`GoodGlam.Tests`** - the offline **unit** suite (xUnit, FluentAssertions, FakeItEasy). Fully
-  deterministic; every external seam is faked.
-- **`GoodGlam.IntegrationTests`** - **live end-to-end** tests that drive the real
-  `EorzeaCollectionClient` against Eorzea Collection (the system-level half of the pipeline:
-  `EC bridge -> popularity -> notify`, reusing the same orchestration `/goodglam check` runs).
+- **`GoodGlam.Tests`** - xUnit, FluentAssertions, FakeItEasy. Fully deterministic and **offline**;
+  every external seam is faked or replayed.
 
-Both need the same Dalamud dev libs available (via `.dalamud/` or `DALAMUD_HOME`) so the plugin
-types load.
+It needs the Dalamud dev libs available (via `.dalamud/` or `DALAMUD_HOME`) so the plugin types load.
 
 ```bash
-# restore, build, and run the unit suite (offline, deterministic)
 dotnet restore GoodGlam.slnx
 dotnet build   GoodGlam.slnx -c Release --no-restore
 dotnet test    tests/GoodGlam.Tests/GoodGlam.Tests.csproj -c Release --no-build --settings coverlet.runsettings --results-directory TestResults
-
-# run the live integration suite (requires internet access to Eorzea Collection)
-dotnet test    tests/GoodGlam.IntegrationTests/GoodGlam.IntegrationTests.csproj -c Release --no-build --settings coverlet.runsettings --results-directory TestResults
 ```
 
-`coverlet.runsettings` configures coverage collection (Cobertura) and filters it to the `[GoodGlam]*`
-assembly, so **both** suites contribute to the same merged coverage report (the integration tests
-cover the live EC client and transport). The plugin exposes internals to the test projects via
-`InternalsVisibleTo`.
+`coverlet.runsettings` configures coverage collection (Cobertura) filtered to the `[GoodGlam]*`
+assembly. The plugin exposes internals to the test project via `InternalsVisibleTo`.
 
-### About the integration tests
+### Testing the Eorzea Collection pipeline
 
-- They start one seam **below** the Lumina item-resolution step (`game item ID -> name/slot`), which
-  needs FFXIV game data and can't run in CI. From a known game item ID they exercise the real EC
-  bridge, the loves scrape, and the notify threshold.
-- They are **blocking and live**: a sustained EC outage fails the build. To absorb transient blips
-  they retry with capped exponential backoff **plus jitter** (8 attempts, ~67-90s of backoff under a
-  150s wall-clock budget - see `RetryPolicy` in `LiveEc.cs`), run serially (one xUnit collection),
-  and a reachability probe gates the suite so an unreachable EC fails once, up front.
-- **When the probe fails it posts a post-mortem**, not just "unreachable": it re-probes with a
-  diagnostic request that keeps the status line and Cloudflare headers (`cf-ray`, `cf-mitigated`)
-  plus a body snippet, and names the cause when it recognises one. The plugin's transport collapses
-  every failure to `null` by design, so without this the assertion message can't tell a Cloudflare
-  bot challenge apart from an EC outage or a real bridge regression.
-- **The most common red build is not a regression.** Eorzea Collection's Cloudflare edge serves a
-  managed bot challenge (HTTP 403 + `cf-mitigated: challenge` + a "Just a moment..." body) to some
-  egress IPs. It's IP reputation rather than anything about the request, so no transport or TLS
-  change gets past it. Datacenter ranges (CI runners) are hit most often, but residential addresses
-  aren't exempt. The backoff window above absorbs the short episodes; for a longer one, **re-run the
-  job**, which also lands on a different runner IP.
-- The harness itself (`Harness/`) is covered by ordinary offline tests that sit **outside** the
-  live-EC collection, so they still pass - and stay trustworthy - while EC is blocking us.
-- The **resolve** half is verified **manually in-game**: with the plugin loaded, run
+The EC half of the pipeline (`EC bridge -> popularity -> notify`, the same orchestration
+`/goodglam check` runs) is covered by **replaying recorded EC responses** through the real
+`EorzeaCollectionClient` and `GlamPopularityService`. The captures live in
+`tests/GoodGlam.Tests/Fixtures/Ec/` and are exercised by `EcRecordedResponseTests`.
+
+The fixtures are **real, unedited** responses, and that is the point: hand-written markup is shaped
+by the same assumptions as the parser, so it can only confirm the parser still does what it did
+yesterday. Markup nobody here authored can actually contradict an assumption - `NameRegex`, for
+instance, allows just 200 characters between a card's `href` and its `content-title`, and only real
+markup says whether that window is wide enough. Don't hand-edit a fixture to make a test pass;
+re-capture it (`Fixtures/Ec/README.md`), and check the capture isn't a Cloudflare interstitial (the
+loader rejects one, because `curl` exits `0` on a `403`).
+
+**This used to be a live suite** that hit Eorzea Collection over the network on every run. It was
+removed: EC's Cloudflare edge challenges egress IPs unpredictably - datacenter ranges such as CI
+runners especially, though residential addresses aren't exempt - so pull requests were gated on a
+third party's bot-management mood rather than on the correctness of the change. No transport or TLS
+change gets past a managed challenge, so this wasn't fixable in code.
+
+Be clear-eyed about the trade. Recorded responses **cannot** notice EC changing its own JSON shape or
+HTML structure, which is the one thing the live suite was uniquely good at; if EC restructures its
+markup these tests stay green while the plugin breaks in the wild. In exchange, the parsing is now
+covered on *every* change instead of only when EC felt like answering. Treat a report of missing or
+zero loves as the cue to re-capture the fixtures and diff them.
+
+The **resolve** half of the pipeline is verified **manually in-game**: with the plugin loaded, run
   `/goodglam check <itemId>` (a numeric game item ID) and confirm the logged resolved name/slot,
   EC bridge, and loves outcome. Lower `LovesThreshold` first if you want a history entry logged.
 
@@ -122,10 +117,10 @@ CI runs on `windows-latest` (`.github/workflows/ci.yml`). The build/package step
 composite action (`.github/actions/build-plugin`) reused by the release workflow so the two never
 drift: it restores the Dalamud dev libs into `.dalamud/` and points `DALAMUD_HOME` at it so the SDK
 resolves them, builds `GoodGlam.slnx`, and **verifies the packaged output** (asserts the manifest +
-`latest.zip` exist and the zip is clean). CI then uploads that package as the `goodglam` artifact,
-runs the **unit** suite and the **live integration** suite as separate (blocking) steps so a failure
-is attributable to one or the other. Both write coverage into the same `TestResults/` dir, which
-ReportGenerator merges into one report. On `main` the HTML report is published to GitHub Pages and a
+`latest.zip` exist and the zip is clean). CI then uploads that package as the `goodglam` artifact and
+runs the test suite, which writes coverage into `TestResults/` for ReportGenerator. Nothing in CI
+reaches Eorzea Collection, so a build failure always points at the change rather than at a third
+party's availability. On `main` the HTML report is published to GitHub Pages and a
 coverage badge is produced; on PRs the coverage summary is posted as a sticky comment.
 
 A separate lightweight `script-tests` job runs on `ubuntu-latest` and executes the **Pester** tests in
@@ -189,9 +184,9 @@ The repository keeps a simple top-level shape:
 - **`src/GoodGlam/`** - the plugin. Its code is grouped by concern into a handful of folders:
   loot detection, Eorzea Collection integration, history/notification, and the ImGui windows, plus
   the plugin entry point that wires them together.
-- **`tests/GoodGlam.Tests/`** - the xUnit unit suite, mirroring the `src/` layout (offline, faked).
-- **`tests/GoodGlam.IntegrationTests/`** - live end-to-end tests against Eorzea Collection.
-- **`GoodGlam.slnx`** - the solution tying the two projects together.
+- **`tests/GoodGlam.Tests/`** - the xUnit suite, mirroring the `src/` layout. Offline and
+  deterministic; `Fixtures/Ec/` holds recorded Eorzea Collection responses replayed by the tests.
+- **`GoodGlam.slnx`** - the solution tying the projects together.
 
 For how these pieces fit together conceptually, see **[Architecture](Architecture)**; for conventions
 and the PR flow, see **[Contributing](Contributing)**.
